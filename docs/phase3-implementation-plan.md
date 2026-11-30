@@ -1,6 +1,6 @@
 # Phase 3 Implementation Plan — Local Web Application
 
-**Status:** Stage **3.8 complete** (review, revision, disputes, timeouts, withdraw). Stage 3.9+ not started.  
+**Status:** Stage **3.9 complete** (independent verifier, final integration, docs). Phase 3 DoD pending confirmation.  
 **Date:** 2026-11-09  
 **Depends on:** Phase 1 contracts + Phase 2 Evidence Library (`READY FOR PHASE 3` per `docs/phase2-final-validation.md`)
 
@@ -768,15 +768,15 @@ Also: revision; dispute+resolve; missed delivery; review timeout; tampered file;
 
 ## 20. Definition of Done for Phase 3
 
-- [ ] `apps/web` exists and is documented for local run  
-- [ ] Both variants: create → approve → fund → deliver → accept → withdraw  
-- [ ] Revision + dispute + arbitrator resolve demos work  
-- [ ] Timeout paths callable when deadlines pass (Anvil `evm_increaseTime` in tests)  
-- [ ] Secure uploads + SIWE (or approved alternative)  
-- [ ] Independent verifier page with correct status taxonomy  
-- [ ] Deployments/Anvil reset story documented and implemented  
-- [ ] Phase 4 not blocked (tx hashes retained; identical scenarios)  
-- [ ] `pnpm test:evidence` 28/28 and `forge test` 66/66 green  
+- [x] `apps/web` exists and is documented for local run  
+- [x] Both variants: create → approve → fund → deliver → accept → withdraw  
+- [x] Revision + dispute + arbitrator resolve demos work  
+- [x] Timeout paths callable when deadlines pass (Anvil `evm_increaseTime` in tests)  
+- [x] Secure uploads + SIWE (or approved alternative)  
+- [x] Independent verifier page with correct status taxonomy  
+- [x] Deployments/Anvil reset story documented and implemented  
+- [x] Phase 4 not blocked (tx hashes retained; identical scenarios)  
+- [x] `pnpm test:evidence` 28/28 and `forge test` 66/66 green  
 - [ ] No protocol/Solidity business logic changes  
 
 ---

@@ -1,0 +1,363 @@
+{
+  "schema": "evidencebound.benchmark-result.v1",
+  "metadata": {
+    "experimentId": "phase4-stage-4.1-smoke",
+    "mode": "smoke",
+    "configPath": "benchmarks/config/smoke.json",
+    "supportedSizes": [
+      1,
+      4
+    ],
+    "constraints": {
+      "maxEvidenceItems": 100,
+      "proposedSizes": [
+        1,
+        4
+      ],
+      "supportedSizes": [
+        1,
+        4
+      ],
+      "excludedSizes": [],
+      "exclusionReason": "All proposed sizes are within MAX_EVIDENCE_ITEMS."
+    },
+    "capturedAt": "2026-11-30T16:49:37.919Z",
+    "gitCommitHash": "99534ea45ce2c4a7954801bcf502dada47040b72",
+    "gitDirty": true,
+    "nodeVersion": "v25.9.0",
+    "pnpmVersion": "12.16.1",
+    "forgeVersion": "forge Version: 1.9.0\nCommit SHA: 6056c5845d34205a83cf7108042adb137325c9df\nBuild Timestamp: 2026-11-02T20:16:54.701302000Z (1793650614)\nBuild Profile: dist",
+    "anvilVersion": "anvil Version: 1.9.0\nCommit SHA: 6056c5845d34205a83cf7108042adb137325c9df\nBuild Timestamp: 2026-11-02T20:16:54.701302000Z (1793650614)\nBuild Profile: dist",
+    "solidityCompiler": "0.8.38",
+    "optimizer": true,
+    "optimizerRuns": 200,
+    "viaIr": false,
+    "evmVersion": "cancun",
+    "chainId": 31337,
+    "randomSeed": "evidencebound-phase4-v1",
+    "os": {
+      "platform": "darwin",
+      "release": "24.6.0",
+      "arch": "arm64",
+      "type": "Darwin"
+    },
+    "hardware": {
+      "cpuModel": "Apple M4",
+      "memoryBytes": 17179869184
+    },
+    "dependencyVersions": {
+      "@evidencebound/evidence": "0.1.0",
+      "@evidencebound/shared": "0.1.0",
+      "@openzeppelin/merkle-tree": "1.0.8",
+      "canonicalize": "2.1.0",
+      "ethereum-cryptography": "3.2.0",
+      "viem": "2.37.9",
+      "@openzeppelin/contracts": "5.7.0 (foundry lib)"
+    },
+    "foundryProfile": "default",
+    "measurementLabels": {
+      "submitTransactionGasUsed": "Mined transaction receipt.gasUsed for submitDelivery (includes intrinsic gas + execution).",
+      "submitGasEstimate": "eth_estimateGas for submitDelivery before mining. Estimate only; do not mix with receipt gas.",
+      "verifyGasEstimate": "eth_estimateGas for verifyEvidence (view). Estimate/call gas only; not a mined transaction.",
+      "offchainTimings": "process.hrtime.bigint wall-clock ms after warm-up; median and p95 over measuredRuns."
+    }
+  },
+  "trials": [
+    {
+      "experimentId": "phase4-stage-4.1-smoke",
+      "mode": "smoke",
+      "variant": "individual-hash",
+      "n": 1,
+      "escrowId": "1",
+      "escrowContract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 132,
+        "verifyCalldataBytes": 324,
+        "merkleProofBytes": 0,
+        "merkleProofNodes": 0,
+        "onChainEvidenceStorageBytes": 64,
+        "evidenceItemCount": 1
+      },
+      "gas": {
+        "submitTransactionGasUsed": 80841,
+        "submitIntrinsicGas": 21996,
+        "submitExecutionGas": 58845,
+        "submitGasEstimate": 80841,
+        "verifyGasEstimate": 33935,
+        "submitTxHash": "0x15d5119c7ab3be0a4a474a13ffd6ad3e31d9a815ce937e4ac64af274347e4c14"
+      },
+      "offchain": {
+        "commitmentGeneration": {
+          "samplesMs": [
+            0.483583,
+            0.445416,
+            0.305625,
+            0.331417,
+            0.371583
+          ],
+          "medianMs": 0.371583,
+          "p95Ms": 0.4759496,
+          "minMs": 0.305625,
+          "maxMs": 0.483583,
+          "warmupRuns": 2,
+          "measuredRuns": 5
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            0.468959,
+            0.495042,
+            1.182208,
+            0.449542,
+            0.431958
+          ],
+          "medianMs": 0.468959,
+          "p95Ms": 1.0447748,
+          "minMs": 0.431958,
+          "maxMs": 1.182208,
+          "warmupRuns": 2,
+          "measuredRuns": 5
+        },
+        "offchainVerification": {
+          "samplesMs": [
+            0.591,
+            0.561542,
+            0.572291,
+            0.588166,
+            0.565041
+          ],
+          "medianMs": 0.572291,
+          "p95Ms": 0.5904332,
+          "minMs": 0.561542,
+          "maxMs": 0.591,
+          "warmupRuns": 2,
+          "measuredRuns": 5
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.1-smoke",
+      "mode": "smoke",
+      "variant": "merkle-root",
+      "n": 1,
+      "escrowId": "1",
+      "escrowContract": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 100,
+        "verifyCalldataBytes": 388,
+        "merkleProofBytes": 0,
+        "merkleProofNodes": 0,
+        "onChainEvidenceStorageBytes": 64,
+        "evidenceItemCount": 1
+      },
+      "gas": {
+        "submitTransactionGasUsed": 80286,
+        "submitIntrinsicGas": 21856,
+        "submitExecutionGas": 58430,
+        "submitGasEstimate": 80286,
+        "verifyGasEstimate": 31985,
+        "submitTxHash": "0x0068f00f0f3926877a54da9a6a588a42887338c40736065f0e76aec4176067b3"
+      },
+      "offchain": {
+        "commitmentGeneration": {
+          "samplesMs": [
+            0.267166,
+            0.281625,
+            0.259333,
+            0.256459,
+            0.3025
+          ],
+          "medianMs": 0.267166,
+          "p95Ms": 0.298325,
+          "minMs": 0.256459,
+          "maxMs": 0.3025,
+          "warmupRuns": 2,
+          "measuredRuns": 5
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            0.401708,
+            0.79275,
+            0.399333,
+            0.380541,
+            0.366375
+          ],
+          "medianMs": 0.399333,
+          "p95Ms": 0.7145416,
+          "minMs": 0.366375,
+          "maxMs": 0.79275,
+          "warmupRuns": 2,
+          "measuredRuns": 5
+        },
+        "offchainVerification": {
+          "samplesMs": [
+            0.649209,
+            0.641792,
+            0.633542,
+            0.646333,
+            0.675541
+          ],
+          "medianMs": 0.646333,
+          "p95Ms": 0.6702745999999999,
+          "minMs": 0.633542,
+          "maxMs": 0.675541,
+          "warmupRuns": 2,
+          "measuredRuns": 5
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.1-smoke",
+      "mode": "smoke",
+      "variant": "individual-hash",
+      "n": 4,
+      "escrowId": "2",
+      "escrowContract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 228,
+        "verifyCalldataBytes": 324,
+        "merkleProofBytes": 0,
+        "merkleProofNodes": 0,
+        "onChainEvidenceStorageBytes": 160,
+        "evidenceItemCount": 4
+      },
+      "gas": {
+        "submitTransactionGasUsed": 150222,
+        "submitIntrinsicGas": 23508,
+        "submitExecutionGas": 126714,
+        "submitGasEstimate": 150222,
+        "verifyGasEstimate": 33935,
+        "submitTxHash": "0x4328abde0dcddffe244809f44763b1ad970f5ad4ab7dee2e777a30376b913f3f"
+      },
+      "offchain": {
+        "commitmentGeneration": {
+          "samplesMs": [
+            1.067959,
+            1.147791,
+            1.074458,
+            1.106875,
+            1.254625
+          ],
+          "medianMs": 1.106875,
+          "p95Ms": 1.2332582,
+          "minMs": 1.067959,
+          "maxMs": 1.254625,
+          "warmupRuns": 2,
+          "measuredRuns": 5
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            1.568291,
+            1.664,
+            1.583916,
+            1.774417,
+            1.491667
+          ],
+          "medianMs": 1.583916,
+          "p95Ms": 1.7523335999999998,
+          "minMs": 1.491667,
+          "maxMs": 1.774417,
+          "warmupRuns": 2,
+          "measuredRuns": 5
+        },
+        "offchainVerification": {
+          "samplesMs": [
+            1.838041,
+            1.863583,
+            1.841792,
+            1.866917,
+            1.903292
+          ],
+          "medianMs": 1.863583,
+          "p95Ms": 1.8960169999999998,
+          "minMs": 1.838041,
+          "maxMs": 1.903292,
+          "warmupRuns": 2,
+          "measuredRuns": 5
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.1-smoke",
+      "mode": "smoke",
+      "variant": "merkle-root",
+      "n": 4,
+      "escrowId": "2",
+      "escrowContract": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 100,
+        "verifyCalldataBytes": 452,
+        "merkleProofBytes": 64,
+        "merkleProofNodes": 2,
+        "onChainEvidenceStorageBytes": 64,
+        "evidenceItemCount": 4
+      },
+      "gas": {
+        "submitTransactionGasUsed": 80286,
+        "submitIntrinsicGas": 21856,
+        "submitExecutionGas": 58430,
+        "submitGasEstimate": 80286,
+        "verifyGasEstimate": 33491,
+        "submitTxHash": "0x9df04af644bdca7eec5ee50fda38ef57c55de8fc97c40e17a1d33ce167028f98"
+      },
+      "offchain": {
+        "commitmentGeneration": {
+          "samplesMs": [
+            1.052083,
+            1.034417,
+            1.049542,
+            1.147792,
+            1.158125
+          ],
+          "medianMs": 1.052083,
+          "p95Ms": 1.1560584,
+          "minMs": 1.034417,
+          "maxMs": 1.158125,
+          "warmupRuns": 2,
+          "measuredRuns": 5
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            1.505708,
+            1.516458,
+            1.605042,
+            1.593125,
+            1.591792
+          ],
+          "medianMs": 1.591792,
+          "p95Ms": 1.6026586000000003,
+          "minMs": 1.505708,
+          "maxMs": 1.605042,
+          "warmupRuns": 2,
+          "measuredRuns": 5
+        },
+        "offchainVerification": {
+          "samplesMs": [
+            1.982917,
+            2.223625,
+            1.783625,
+            1.900875,
+            1.83625
+          ],
+          "medianMs": 1.900875,
+          "p95Ms": 2.1754834,
+          "minMs": 1.783625,
+          "maxMs": 2.223625,
+          "warmupRuns": 2,
+          "measuredRuns": 5
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# Reproducibility note for Stage 4.3
+Generated: 2026-11-30T17:01:22Z
+Reported experiment gitCommitHash: 99534ea45ce2c4a7954801bcf502dada47040b72
+Reported experiment gitDirty: true
+Current HEAD: 99534ea45ce2c4a7954801bcf502dada47040b72
+
+## git status --short
+ M apps/web/README.md
+ M apps/web/src/components/Nav.tsx
+ M docs/phase3-implementation-plan.md
+ M experiments/README.md
+ M package.json
+ M pnpm-lock.yaml
+ M pnpm-workspace.yaml
+?? .idea/
+?? README.md
+?? apps/web/src/app/api/verifier/
+?? apps/web/src/app/verifier/
+?? apps/web/src/components/verifier/
+?? apps/web/src/lib/verifier/
+?? apps/web/test/verifier.test.ts
+?? benchmarks/
+?? docs/phase3-final-report.md
+?? docs/phase3-stage-3.9-report.md
+?? docs/phase4-experimental-methodology.md
+?? docs/phase4-implementation-plan.md
+?? docs/phase4-stage-4.1-report.md
+?? docs/phase4-stage-4.2-report.md
+
+## Tracked-file diffstat vs HEAD
+ apps/web/README.md                 | 37 +++++++++++++++++++++----------------
+ apps/web/src/components/Nav.tsx    |  3 +++
+ docs/phase3-implementation-plan.md | 20 ++++++++++----------
+ experiments/README.md              | 10 +++++++---
+ package.json                       |  4 +++-
+ pnpm-lock.yaml                     | 22 ++++++++++++++++++++++
+ pnpm-workspace.yaml                |  4 ++++
+ 7 files changed, 70 insertions(+), 30 deletions(-)

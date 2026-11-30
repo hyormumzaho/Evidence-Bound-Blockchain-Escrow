@@ -4,6 +4,7 @@ node_modules/
 .env.*
 !.env.example
 .DS_Store
+.idea/
 
 packages/contracts/out/
 packages/contracts/cache/
@@ -11,6 +12,7 @@ packages/contracts/broadcast/
 packages/contracts/lib/
 
 packages/*/dist/
+benchmarks/dist/
 
 apps/web/.next/
 apps/web/out/

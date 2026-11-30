@@ -1,0 +1,23 @@
+{
+  "experimentId": "phase4-stage-4.2-full",
+  "mode": "full",
+  "randomSeed": "evidencebound-phase4-v1",
+  "proposedSizes": [1, 2, 4, 8, 16, 32, 64, 128, 256],
+  "artifactByteLength": 256,
+  "chainId": 31337,
+  "anvilPort": 8555,
+  "escrow": {
+    "amount": "1000000000",
+    "reviewPeriodSeconds": 259200,
+    "revisionDeliveryWindowSeconds": 172800,
+    "deliveryHorizonSeconds": 604800,
+    "templateHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "agreementNoncePrefix": "phase4-bench"
+  },
+  "timing": {
+    "warmupRuns": 3,
+    "measuredRuns": 11
+  },
+  "verifyItemIndex": 0,
+  "variants": ["individual-hash", "merkle-root"]
+}

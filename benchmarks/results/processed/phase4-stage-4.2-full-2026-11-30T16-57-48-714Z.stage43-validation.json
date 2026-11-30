@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "errors": [],
+  "checks": [
+    "csv_trial_count=14",
+    "comparisons_recomputed_match_summary",
+    "comparisons_recomputed_match_csv",
+    "sizes=1,2,4,8,16,32,64"
+  ],
+  "recomputedComparisons": [
+    {
+      "n": 1,
+      "absoluteGasDifference": 555,
+      "gasSavingsPercent": 0.6865328236909489,
+      "calldataSavingsPercent": 24.242424242424242,
+      "storageSavingsPercent": 0.0,
+      "verificationGasDifference": 1950
+    },
+    {
+      "n": 2,
+      "absoluteGasDifference": 23690,
+      "gasSavingsPercent": 22.78410402400554,
+      "calldataSavingsPercent": 39.02439024390244,
+      "storageSavingsPercent": 33.33333333333333,
+      "verificationGasDifference": 1193
+    },
+    {
+      "n": 4,
+      "absoluteGasDifference": 69960,
+      "gasSavingsPercent": 46.56363563755441,
+      "calldataSavingsPercent": 56.14035087719298,
+      "storageSavingsPercent": 60.0,
+      "verificationGasDifference": 444
+    },
+    {
+      "n": 8,
+      "absoluteGasDifference": 162488,
+      "gasSavingsPercent": 66.92973712176757,
+      "calldataSavingsPercent": 71.91011235955057,
+      "storageSavingsPercent": 77.77777777777779,
+      "verificationGasDifference": -313
+    },
+    {
+      "n": 16,
+      "absoluteGasDifference": 347545,
+      "gasSavingsPercent": 81.23417891644131,
+      "calldataSavingsPercent": 83.66013071895425,
+      "storageSavingsPercent": 88.23529411764706,
+      "verificationGasDifference": -1060
+    },
+    {
+      "n": 32,
+      "absoluteGasDifference": 717719,
+      "gasSavingsPercent": 89.93916078220062,
+      "calldataSavingsPercent": 91.10320284697508,
+      "storageSavingsPercent": 93.93939393939394,
+      "verificationGasDifference": -1815
+    },
+    {
+      "n": 64,
+      "absoluteGasDifference": 1457938,
+      "gasSavingsPercent": 94.78060412527695,
+      "calldataSavingsPercent": 95.34450651769087,
+      "storageSavingsPercent": 96.92307692307692,
+      "verificationGasDifference": -2564
+    }
+  ],
+  "trialCount": 14,
+  "experimentId": "phase4-stage-4.2-full",
+  "gitCommitHash": "99534ea45ce2c4a7954801bcf502dada47040b72",
+  "gitDirty": true,
+  "evmVersion": "cancun",
+  "randomSeed": "evidencebound-phase4-v1"
+}

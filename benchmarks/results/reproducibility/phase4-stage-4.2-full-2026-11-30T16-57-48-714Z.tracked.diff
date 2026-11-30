@@ -1,0 +1,209 @@
+diff --git a/apps/web/README.md b/apps/web/README.md
+index b010703..3d67220 100644
+--- a/apps/web/README.md
++++ b/apps/web/README.md
+@@ -1,14 +1,16 @@
+ # `@evidencebound/web`
+ 
+-Phase 3 local research UI for EvidenceBound Escrow.
++Phase 3 local research UI for EvidenceBound Escrow (through Stage 3.9).
+ 
+-## Stage 3.6 status
++## Features
+ 
+-- Stages 3.2–3.5: ABIs, wagmi, SQLite, SIWE, create escrow
+-- Escrow room: `approveAgreement`, MockUSDC ERC-20 `approve`, `fund`, `cancelUnfunded`
+-- Actions gated by on-chain state + role (not SQLite)
++- Stages 3.2–3.5: ABIs, wagmi, SQLite, SIWE, create escrow  
++- Stage 3.6: approve agreement, MockUSDC approve, fund, cancel  
++- Stage 3.7: evidence upload, hash, submit, export  
++- Stage 3.8: accept / revision / dispute / timeouts / withdraw  
++- Stage 3.9: **independent `/verifier`** (no SIWE, no SQLite)
+ 
+-SQLite is **not** payment authority.
++SQLite is **not** payment authority. Verifier never treats DB rows as authenticity proof.
+ 
+ ## Local Anvil setup
+ 
+@@ -16,7 +18,7 @@ SQLite is **not** payment authority.
+ # terminal 1
+ anvil --chain-id 31337
+ 
+-# terminal 2 — use keys printed by Anvil
++# terminal 2
+ export RPC_URL=http://127.0.0.1:8545
+ export PRIVATE_KEY=0x...          # deployer
+ export PAYER_PRIVATE_KEY=0x...    # receives mint
+@@ -26,21 +28,23 @@ pnpm build:evidence
+ pnpm dev:web
+ ```
+ 
+-Copy `apps/web/.env.example` → `apps/web/.env.local` if needed.
++Copy `apps/web/.env.example` → `apps/web/.env.local` if needed. See root `README.md` for MetaMask and lifecycle.
++
++### Independent verifier
++
++1. Open `/verifier` (no login).  
++2. Paste or upload an export JSON from the escrow room.  
++3. Optionally attach file bytes / URL strings for content rehash.  
++4. Set RPC URL → **Verify bundle**.  
++
++API: `POST /api/verifier` with `{ exportJson, rpcUrl?, variantHint?, artifacts? }`.
+ 
+ ### File ACL (SIWE)
+ 
+ 1. `GET /api/auth/nonce?address=0x...` → SIWE message  
+ 2. Sign with MetaMask / viem  
+ 3. `POST /api/auth/verify` `{ message, signature }` → httpOnly `eb_session` cookie  
+-4. `POST /api/escrows/staging` → `escrowRowId`  
+-5. `POST /api/uploads` multipart (`file`, `escrowRowId`, optional `expectedContentHash`)  
+-6. `GET /api/uploads/:storageKey` download (participant only)
+-
+-```bash
+-pnpm --filter @evidencebound/web test   # upload/authz/hash/traversal tests
+-pnpm --filter @evidencebound/web data:reset
+-```
++4. Uploads / private downloads require session + escrow participant role  
+ 
+ ## Commands
+ 
+@@ -50,6 +54,7 @@ pnpm check:chain
+ pnpm build:web
+ pnpm test:web
+ pnpm --filter @evidencebound/web dev
++pnpm --filter @evidencebound/web data:reset
+ ```
+ 
+ Target chain: Anvil `31337`.
+diff --git a/apps/web/src/components/Nav.tsx b/apps/web/src/components/Nav.tsx
+index deb2839..0896dd2 100644
+--- a/apps/web/src/components/Nav.tsx
++++ b/apps/web/src/components/Nav.tsx
+@@ -9,6 +9,9 @@ export function Nav() {
+       <Link className="text-[var(--accent)] underline-offset-4 hover:underline" href="/create">
+         Create escrow
+       </Link>
++      <Link className="text-[var(--accent)] underline-offset-4 hover:underline" href="/verifier">
++        Verifier
++      </Link>
+     </nav>
+   );
+ }
+diff --git a/docs/phase3-implementation-plan.md b/docs/phase3-implementation-plan.md
+index 2a73b11..021f71c 100644
+--- a/docs/phase3-implementation-plan.md
++++ b/docs/phase3-implementation-plan.md
+@@ -1,6 +1,6 @@
+ # Phase 3 Implementation Plan — Local Web Application
+ 
+-**Status:** Stage **3.8 complete** (review, revision, disputes, timeouts, withdraw). Stage 3.9+ not started.  
++**Status:** Stage **3.9 complete** (independent verifier, final integration, docs). Phase 3 DoD pending confirmation.  
+ **Date:** 2026-11-09  
+ **Depends on:** Phase 1 contracts + Phase 2 Evidence Library (`READY FOR PHASE 3` per `docs/phase2-final-validation.md`)
+ 
+@@ -768,15 +768,15 @@ Also: revision; dispute+resolve; missed delivery; review timeout; tampered file;
+ 
+ ## 20. Definition of Done for Phase 3
+ 
+-- [ ] `apps/web` exists and is documented for local run  
+-- [ ] Both variants: create → approve → fund → deliver → accept → withdraw  
+-- [ ] Revision + dispute + arbitrator resolve demos work  
+-- [ ] Timeout paths callable when deadlines pass (Anvil `evm_increaseTime` in tests)  
+-- [ ] Secure uploads + SIWE (or approved alternative)  
+-- [ ] Independent verifier page with correct status taxonomy  
+-- [ ] Deployments/Anvil reset story documented and implemented  
+-- [ ] Phase 4 not blocked (tx hashes retained; identical scenarios)  
+-- [ ] `pnpm test:evidence` 28/28 and `forge test` 66/66 green  
++- [x] `apps/web` exists and is documented for local run  
++- [x] Both variants: create → approve → fund → deliver → accept → withdraw  
++- [x] Revision + dispute + arbitrator resolve demos work  
++- [x] Timeout paths callable when deadlines pass (Anvil `evm_increaseTime` in tests)  
++- [x] Secure uploads + SIWE (or approved alternative)  
++- [x] Independent verifier page with correct status taxonomy  
++- [x] Deployments/Anvil reset story documented and implemented  
++- [x] Phase 4 not blocked (tx hashes retained; identical scenarios)  
++- [x] `pnpm test:evidence` 28/28 and `forge test` 66/66 green  
+ - [ ] No protocol/Solidity business logic changes  
+ 
+ ---
+diff --git a/experiments/README.md b/experiments/README.md
+index a17a260..2eb4af9 100644
+--- a/experiments/README.md
++++ b/experiments/README.md
+@@ -1,5 +1,9 @@
+-# Experiments
++# Experiments (legacy placeholder)
+ 
+-No measurements have been produced. Do not add charts, percentages, or sample CSV rows that were not generated by the runner.
++Phase 4 measurement infrastructure lives in **`benchmarks/`** (Stage 4.1+).
+ 
+-Phase 4 will write raw records under `experiments/results/` and read them from `experiments/analysis/`. The methodology is `docs/research-methodology.md`. Until then, correctness evidence is the Foundry suite in `packages/contracts/test`.
++- Methodology: `docs/phase4-experimental-methodology.md`
++- Runner: `pnpm bench:smoke` / `pnpm bench`
++- Results: `benchmarks/results/{raw,processed,figures}/`
++
++Earlier notes pointed here (`experiments/results/`). Prefer `benchmarks/` for all new measurement work. Do not add placeholder charts or invented CSV rows.
+diff --git a/package.json b/package.json
+index ded6b3c..316fd7e 100644
+--- a/package.json
++++ b/package.json
+@@ -17,6 +17,8 @@
+     "build:web": "pnpm build:evidence && pnpm contracts:abis && pnpm --filter @evidencebound/web build",
+     "dev:web": "pnpm --filter @evidencebound/web dev",
+     "demo:evidence": "pnpm --filter @evidencebound/evidence demo:e2e",
+-    "demo": "bash packages/contracts/script/local-demo.sh"
++    "demo": "bash packages/contracts/script/local-demo.sh",
++    "bench:smoke": "pnpm build:evidence && pnpm --filter @evidencebound/benchmarks smoke",
++    "bench": "pnpm build:evidence && pnpm --filter @evidencebound/benchmarks bench:full"
+   }
+ }
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 263f51c..a36fac4 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -233,6 +233,28 @@ importers:
+         specifier: 3.2.4
+         version: 3.2.4(@types/debug@4.1.13)(@types/node@22.18.6)(jiti@2.7.0)(lightningcss@1.30.1)(tsx@4.20.5)
+ 
++  benchmarks:
++    dependencies:
++      '@evidencebound/evidence':
++        specifier: workspace:*
++        version: link:../packages/evidence
++      '@evidencebound/shared':
++        specifier: workspace:*
++        version: link:../packages/shared
++      viem:
++        specifier: 2.37.9
++        version: 2.37.9(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@5.0.10)(zod@3.25.76)
++    devDependencies:
++      '@types/node':
++        specifier: 22.18.6
++        version: 22.18.6
++      tsx:
++        specifier: 4.20.5
++        version: 4.20.5
++      typescript:
++        specifier: 5.9.3
++        version: 5.9.3
++
+   packages/contracts:
+     devDependencies:
+       '@openzeppelin/merkle-tree':
+diff --git a/pnpm-workspace.yaml b/pnpm-workspace.yaml
+index a6f4ec5..096684a 100644
+--- a/pnpm-workspace.yaml
++++ b/pnpm-workspace.yaml
+@@ -1,8 +1,12 @@
+ packages:
+   - "packages/*"
+   - "apps/*"
++  - "benchmarks"
+ allowBuilds:
+   '@tailwindcss/oxide': true
+   better-sqlite3: true
++  bufferutil: true
+   esbuild: true
++  keccak: true
+   sharp: true
++  utf-8-validate: true

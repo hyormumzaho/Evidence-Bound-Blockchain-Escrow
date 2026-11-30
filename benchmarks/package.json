@@ -1,0 +1,23 @@
+{
+  "name": "@evidencebound/benchmarks",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "bench": "tsx src/cli.ts",
+    "smoke": "tsx src/cli.ts --config config/smoke.json",
+    "bench:full": "tsx src/cli.ts --config config/default.json"
+  },
+  "dependencies": {
+    "@evidencebound/evidence": "workspace:*",
+    "@evidencebound/shared": "workspace:*",
+    "viem": "2.37.9"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.6",
+    "tsx": "4.20.5",
+    "typescript": "5.9.3"
+  }
+}

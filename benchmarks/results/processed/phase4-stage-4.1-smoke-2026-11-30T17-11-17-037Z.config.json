@@ -1,0 +1,30 @@
+{
+  "experimentId": "phase4-stage-4.1-smoke",
+  "mode": "smoke",
+  "configPath": "benchmarks/config/smoke.json",
+  "supportedSizes": [
+    1,
+    4
+  ],
+  "constraints": {
+    "maxEvidenceItems": 100,
+    "proposedSizes": [
+      1,
+      4
+    ],
+    "supportedSizes": [
+      1,
+      4
+    ],
+    "excludedSizes": [],
+    "exclusionReason": "All proposed sizes are within MAX_EVIDENCE_ITEMS."
+  },
+  "randomSeed": "evidencebound-phase4-v1",
+  "chainId": 31337,
+  "measurementLabels": {
+    "submitTransactionGasUsed": "Mined transaction receipt.gasUsed for submitDelivery (includes intrinsic gas + execution).",
+    "submitGasEstimate": "eth_estimateGas for submitDelivery before mining. Estimate only; do not mix with receipt gas.",
+    "verifyGasEstimate": "eth_estimateGas for verifyEvidence (view). Estimate/call gas only; not a mined transaction.",
+    "offchainTimings": "Stage 4.2 separated ops (content hash, leaf commitment, optional/required tree, proof gen, single-item verify). process.hrtime.bigint after warm-up; median and p95 over measuredRuns."
+  }
+}

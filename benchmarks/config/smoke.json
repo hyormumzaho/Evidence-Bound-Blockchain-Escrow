@@ -1,0 +1,23 @@
+{
+  "experimentId": "phase4-stage-4.1-smoke",
+  "mode": "smoke",
+  "randomSeed": "evidencebound-phase4-v1",
+  "proposedSizes": [1, 4],
+  "artifactByteLength": 256,
+  "chainId": 31337,
+  "anvilPort": 8555,
+  "escrow": {
+    "amount": "1000000000",
+    "reviewPeriodSeconds": 259200,
+    "revisionDeliveryWindowSeconds": 172800,
+    "deliveryHorizonSeconds": 604800,
+    "templateHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "agreementNoncePrefix": "phase4-smoke"
+  },
+  "timing": {
+    "warmupRuns": 2,
+    "measuredRuns": 5
+  },
+  "verifyItemIndex": 0,
+  "variants": ["individual-hash", "merkle-root"]
+}

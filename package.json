@@ -17,6 +17,9 @@
     "build:web": "pnpm build:evidence && pnpm contracts:abis && pnpm --filter @evidencebound/web build",
     "dev:web": "pnpm --filter @evidencebound/web dev",
     "demo:evidence": "pnpm --filter @evidencebound/evidence demo:e2e",
-    "demo": "bash packages/contracts/script/local-demo.sh"
+    "demo": "bash packages/contracts/script/local-demo.sh",
+    "bench:smoke": "pnpm build:evidence && pnpm --filter @evidencebound/benchmarks smoke",
+    "bench": "pnpm build:evidence && pnpm --filter @evidencebound/benchmarks bench:full",
+    "figures": "python3 benchmarks/analysis/plot_figures.py"
   }
 }
