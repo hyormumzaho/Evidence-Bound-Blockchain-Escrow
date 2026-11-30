@@ -1,0 +1,27 @@
+{
+  "stamp": "phase4-stage-4.2-full-2026-11-30T17-29-51-512Z",
+  "rawPath": "benchmarks/results/raw/phase4-stage-4.2-full-2026-11-30T17-29-51-512Z.json",
+  "validationPath": "benchmarks/results/processed/phase4-stage-4.2-full-2026-11-30T17-29-51-512Z.stage43-validation.json",
+  "breakEvenPath": "benchmarks/results/processed/phase4-stage-4.2-full-2026-11-30T17-29-51-512Z.break-even.json",
+  "figuresDir": "benchmarks/results/figures",
+  "figureStems": [
+    "01_submission_transaction_gas",
+    "02_submission_execution_gas",
+    "03_submission_gas_savings_percent",
+    "04_single_item_verification_gas_estimate",
+    "05_submission_calldata_size",
+    "06_verification_calldata_size",
+    "07_analytical_storage_footprint",
+    "08_merkle_proof_size",
+    "09_offchain_preparation_time",
+    "10_offchain_single_item_verification_time",
+    "11_illustrative_break_even_k"
+  ],
+  "formats": [
+    "png",
+    "pdf",
+    "svg"
+  ],
+  "dpiPng": 300,
+  "note": "Generated from Stage 4.2 full campaign only; smoke excluded."
+}

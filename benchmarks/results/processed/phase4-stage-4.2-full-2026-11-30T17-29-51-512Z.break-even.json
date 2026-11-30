@@ -1,0 +1,83 @@
+{
+  "model": "TotalEstimatedGas = submission_transaction_gas + K * verify_gas_estimate",
+  "disclaimer": "Illustrative analytical model for paid on-chain verification calls only. Ordinary off-chain eth_call / eth_estimateGas does not charge the user gas. This is not measured lifecycle transaction gas.",
+  "rows": [
+    {
+      "n": 1,
+      "individualSubmitTxGas": 80841,
+      "merkleSubmitTxGas": 80286,
+      "individualVerifyGasEstimate": 33935,
+      "merkleVerifyGasEstimate": 31985,
+      "submissionAdvantageMerkle": 555,
+      "extraVerifyCostMerklePerCheck": -1950,
+      "breakEvenK": null,
+      "note": "Merkle verify estimate is not higher than Individual; submission advantage is not offset by verification in this model."
+    },
+    {
+      "n": 2,
+      "individualSubmitTxGas": 103976,
+      "merkleSubmitTxGas": 80286,
+      "individualVerifyGasEstimate": 33947,
+      "merkleVerifyGasEstimate": 32754,
+      "submissionAdvantageMerkle": 23690,
+      "extraVerifyCostMerklePerCheck": -1193,
+      "breakEvenK": null,
+      "note": "Merkle verify estimate is not higher than Individual; submission advantage is not offset by verification in this model."
+    },
+    {
+      "n": 4,
+      "individualSubmitTxGas": 150246,
+      "merkleSubmitTxGas": 80286,
+      "individualVerifyGasEstimate": 33935,
+      "merkleVerifyGasEstimate": 33491,
+      "submissionAdvantageMerkle": 69960,
+      "extraVerifyCostMerklePerCheck": -444,
+      "breakEvenK": null,
+      "note": "Merkle verify estimate is not higher than Individual; submission advantage is not offset by verification in this model."
+    },
+    {
+      "n": 8,
+      "individualSubmitTxGas": 242774,
+      "merkleSubmitTxGas": 80286,
+      "individualVerifyGasEstimate": 33947,
+      "merkleVerifyGasEstimate": 34260,
+      "submissionAdvantageMerkle": 162488,
+      "extraVerifyCostMerklePerCheck": 313,
+      "breakEvenK": 520,
+      "note": "For K >= 520 paid on-chain verifies, illustrative Merkle total gas is no longer lower than Individual."
+    },
+    {
+      "n": 16,
+      "individualSubmitTxGas": 427831,
+      "merkleSubmitTxGas": 80286,
+      "individualVerifyGasEstimate": 33923,
+      "merkleVerifyGasEstimate": 34983,
+      "submissionAdvantageMerkle": 347545,
+      "extraVerifyCostMerklePerCheck": 1060,
+      "breakEvenK": 328,
+      "note": "For K >= 328 paid on-chain verifies, illustrative Merkle total gas is no longer lower than Individual."
+    },
+    {
+      "n": 32,
+      "individualSubmitTxGas": 798005,
+      "merkleSubmitTxGas": 80286,
+      "individualVerifyGasEstimate": 33947,
+      "merkleVerifyGasEstimate": 35762,
+      "submissionAdvantageMerkle": 717719,
+      "extraVerifyCostMerklePerCheck": 1815,
+      "breakEvenK": 396,
+      "note": "For K >= 396 paid on-chain verifies, illustrative Merkle total gas is no longer lower than Individual."
+    },
+    {
+      "n": 64,
+      "individualSubmitTxGas": 1538224,
+      "merkleSubmitTxGas": 80286,
+      "individualVerifyGasEstimate": 33947,
+      "merkleVerifyGasEstimate": 36511,
+      "submissionAdvantageMerkle": 1457938,
+      "extraVerifyCostMerklePerCheck": 2564,
+      "breakEvenK": 569,
+      "note": "For K >= 569 paid on-chain verifies, illustrative Merkle total gas is no longer lower than Individual."
+    }
+  ]
+}

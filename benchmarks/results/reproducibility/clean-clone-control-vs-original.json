@@ -1,0 +1,101 @@
+{
+  "originalStamp": "phase4-stage-4.2-full-2026-11-30T16-57-48-714Z",
+  "controlStamp": "phase4-stage-4.2-full-2026-11-30T17-29-51-512Z",
+  "cleanCloneCommit": "31fd7d5f00964fb60e0aa482c479bed43d6ead41",
+  "hardMismatchCount": 0,
+  "hardMismatches": [],
+  "softTimingDiffCount": 62,
+  "softTimingDiffsSample": [
+    {
+      "variant": "merkle-root",
+      "n": 8,
+      "metric": "proofGeneration",
+      "origMedianMs": 0.167625,
+      "ctrlMedianMs": 0.149542,
+      "relPct": 10.78777032065622
+    },
+    {
+      "variant": "individual-hash",
+      "n": 4,
+      "metric": "contentHashing",
+      "origMedianMs": 0.028417,
+      "ctrlMedianMs": 0.031334,
+      "relPct": 10.264982228947458
+    },
+    {
+      "variant": "merkle-root",
+      "n": 8,
+      "metric": "merkleTreeConstruction",
+      "origMedianMs": 4.097375,
+      "ctrlMedianMs": 3.720209,
+      "relPct": 9.205064217944422
+    },
+    {
+      "variant": "individual-hash",
+      "n": 8,
+      "metric": "contentHashing",
+      "origMedianMs": 0.059667,
+      "ctrlMedianMs": 0.054375,
+      "relPct": 8.86922419427824
+    },
+    {
+      "variant": "merkle-root",
+      "n": 4,
+      "metric": "singleItemVerification",
+      "origMedianMs": 0.138625,
+      "ctrlMedianMs": 0.150333,
+      "relPct": 8.445807033363389
+    },
+    {
+      "variant": "individual-hash",
+      "n": 32,
+      "metric": "contentHashing",
+      "origMedianMs": 0.228541,
+      "ctrlMedianMs": 0.246292,
+      "relPct": 7.7670964947208665
+    },
+    {
+      "variant": "individual-hash",
+      "n": 1,
+      "metric": "singleItemVerification",
+      "origMedianMs": 0.254708,
+      "ctrlMedianMs": 0.235625,
+      "relPct": 7.492108610644342
+    },
+    {
+      "variant": "individual-hash",
+      "n": 8,
+      "metric": "merkleTreeConstruction",
+      "origMedianMs": 3.750375,
+      "ctrlMedianMs": 3.477583,
+      "relPct": 7.273725960737258
+    },
+    {
+      "variant": "individual-hash",
+      "n": 2,
+      "metric": "merkleTreeConstruction",
+      "origMedianMs": 0.771666,
+      "ctrlMedianMs": 0.823,
+      "relPct": 6.652359958842297
+    },
+    {
+      "variant": "merkle-root",
+      "n": 32,
+      "metric": "leafCommitmentGeneration",
+      "origMedianMs": 9.763375,
+      "ctrlMedianMs": 10.363584,
+      "relPct": 6.147556557030735
+    }
+  ],
+  "gasSavingsPercentN64": {
+    "original": 94.78060412527695,
+    "control": 94.78060412527695
+  },
+  "verifyCrossoverIndMinusMerk": {
+    "N4_original": 444,
+    "N4_control": 444,
+    "N8_original": -313,
+    "N8_control": -313
+  },
+  "verdict": "PASS"
+}

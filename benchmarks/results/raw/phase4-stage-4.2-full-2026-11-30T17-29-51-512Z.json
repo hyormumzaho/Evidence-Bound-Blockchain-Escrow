@@ -1,0 +1,1851 @@
+{
+  "schema": "evidencebound.benchmark-result.v1",
+  "metadata": {
+    "experimentId": "phase4-stage-4.2-full",
+    "mode": "full",
+    "configPath": "benchmarks/config/default.json",
+    "supportedSizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "constraints": {
+      "maxEvidenceItems": 100,
+      "proposedSizes": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "supportedSizes": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "excludedSizes": [
+        128,
+        256
+      ],
+      "exclusionReason": "EscrowBase.MAX_EVIDENCE_ITEMS = 100; sizes above this are rejected by both IndividualHashEscrow and MerkleRootEscrow submitDelivery."
+    },
+    "capturedAt": "2026-11-30T17:29:51.512Z",
+    "gitCommitHash": "31fd7d5f00964fb60e0aa482c479bed43d6ead41",
+    "gitDirty": true,
+    "nodeVersion": "v25.9.0",
+    "pnpmVersion": "12.16.1",
+    "forgeVersion": "forge Version: 1.9.0\nCommit SHA: 6056c5845d34205a83cf7108042adb137325c9df\nBuild Timestamp: 2026-11-02T20:16:54.701302000Z (1793650614)\nBuild Profile: dist",
+    "anvilVersion": "anvil Version: 1.9.0\nCommit SHA: 6056c5845d34205a83cf7108042adb137325c9df\nBuild Timestamp: 2026-11-02T20:16:54.701302000Z (1793650614)\nBuild Profile: dist",
+    "solidityCompiler": "0.8.38",
+    "optimizer": true,
+    "optimizerRuns": 200,
+    "viaIr": false,
+    "evmVersion": "cancun",
+    "chainId": 31337,
+    "randomSeed": "evidencebound-phase4-v1",
+    "os": {
+      "platform": "darwin",
+      "release": "24.6.0",
+      "arch": "arm64",
+      "type": "Darwin"
+    },
+    "hardware": {
+      "cpuModel": "Apple M4",
+      "memoryBytes": 17179869184
+    },
+    "dependencyVersions": {
+      "@evidencebound/evidence": "0.1.0",
+      "@evidencebound/shared": "0.1.0",
+      "@openzeppelin/merkle-tree": "1.0.8",
+      "canonicalize": "2.1.0",
+      "ethereum-cryptography": "3.2.0",
+      "viem": "2.37.9",
+      "@openzeppelin/contracts": "5.7.0 (foundry lib)"
+    },
+    "foundryProfile": "default",
+    "measurementLabels": {
+      "submitTransactionGasUsed": "Mined transaction receipt.gasUsed for submitDelivery (includes intrinsic gas + execution).",
+      "submitGasEstimate": "eth_estimateGas for submitDelivery before mining. Estimate only; do not mix with receipt gas.",
+      "verifyGasEstimate": "eth_estimateGas for verifyEvidence (view). Estimate/call gas only; not a mined transaction.",
+      "offchainTimings": "Stage 4.2 separated ops (content hash, leaf commitment, optional/required tree, proof gen, single-item verify). process.hrtime.bigint after warm-up; median and p95 over measuredRuns."
+    }
+  },
+  "trials": [
+    {
+      "experimentId": "phase4-stage-4.2-full",
+      "mode": "full",
+      "variant": "individual-hash",
+      "n": 1,
+      "escrowId": "1",
+      "escrowContract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 132,
+        "verifyCalldataBytes": 324,
+        "merkleProofBytes": 0,
+        "merkleProofNodes": 0,
+        "onChainEvidenceStorageBytes": 64,
+        "storageFootprintMethod": "analytical",
+        "evidenceItemCount": 1
+      },
+      "gas": {
+        "submitTransactionGasUsed": 80841,
+        "submitIntrinsicGas": 21996,
+        "submitExecutionGas": 58845,
+        "submitGasEstimate": 80841,
+        "verifyGasEstimate": 33935,
+        "submitTxHash": "0x15d5119c7ab3be0a4a474a13ffd6ad3e31d9a815ce937e4ac64af274347e4c14"
+      },
+      "offchain": {
+        "contentHashing": {
+          "samplesMs": [
+            0.010584,
+            0.010666,
+            0.011541,
+            0.01075,
+            0.010083,
+            0.00925,
+            0.0095,
+            0.009167,
+            0.01025,
+            0.010083,
+            0.009084
+          ],
+          "medianMs": 0.010083,
+          "p95Ms": 0.0111455,
+          "minMs": 0.009084,
+          "maxMs": 0.011541,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "leafCommitmentGeneration": {
+          "samplesMs": [
+            0.309708,
+            0.301166,
+            0.308792,
+            0.294333,
+            0.303,
+            0.317541,
+            0.300542,
+            0.299959,
+            0.300667,
+            0.296,
+            0.320417
+          ],
+          "medianMs": 0.301166,
+          "p95Ms": 0.318979,
+          "minMs": 0.294333,
+          "maxMs": 0.320417,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            0.410292,
+            0.336,
+            0.38575,
+            0.323,
+            0.35725,
+            0.347083,
+            0.346541,
+            0.368916,
+            0.336375,
+            0.343959,
+            0.34675
+          ],
+          "medianMs": 0.34675,
+          "p95Ms": 0.39802099999999996,
+          "minMs": 0.323,
+          "maxMs": 0.410292,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstructionRole": "optional-shared-baseline",
+        "proofGeneration": null,
+        "singleItemVerification": {
+          "samplesMs": [
+            0.225875,
+            0.230917,
+            0.221917,
+            0.230083,
+            0.226166,
+            0.235625,
+            0.259542,
+            0.267084,
+            0.267125,
+            0.25425,
+            0.25725
+          ],
+          "medianMs": 0.235625,
+          "p95Ms": 0.26710449999999997,
+          "minMs": 0.221917,
+          "maxMs": 0.267125,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.2-full",
+      "mode": "full",
+      "variant": "merkle-root",
+      "n": 1,
+      "escrowId": "1",
+      "escrowContract": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 100,
+        "verifyCalldataBytes": 388,
+        "merkleProofBytes": 0,
+        "merkleProofNodes": 0,
+        "onChainEvidenceStorageBytes": 64,
+        "storageFootprintMethod": "analytical",
+        "evidenceItemCount": 1
+      },
+      "gas": {
+        "submitTransactionGasUsed": 80286,
+        "submitIntrinsicGas": 21856,
+        "submitExecutionGas": 58430,
+        "submitGasEstimate": 80286,
+        "verifyGasEstimate": 31985,
+        "submitTxHash": "0x0068f00f0f3926877a54da9a6a588a42887338c40736065f0e76aec4176067b3"
+      },
+      "offchain": {
+        "contentHashing": {
+          "samplesMs": [
+            0.008125,
+            0.008041,
+            0.008,
+            0.007917,
+            0.007959,
+            0.007959,
+            0.007959,
+            0.008042,
+            0.008,
+            0.008,
+            0.007917
+          ],
+          "medianMs": 0.008,
+          "p95Ms": 0.0080835,
+          "minMs": 0.007917,
+          "maxMs": 0.008125,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "leafCommitmentGeneration": {
+          "samplesMs": [
+            0.269125,
+            0.270084,
+            0.289292,
+            0.266208,
+            0.269792,
+            0.268334,
+            0.265667,
+            0.26775,
+            0.267,
+            0.271292,
+            0.290458
+          ],
+          "medianMs": 0.269125,
+          "p95Ms": 0.289875,
+          "minMs": 0.265667,
+          "maxMs": 0.290458,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            0.393584,
+            0.394791,
+            0.485542,
+            0.432292,
+            0.436792,
+            0.421208,
+            0.49425,
+            0.405125,
+            0.386833,
+            0.368458,
+            0.375834
+          ],
+          "medianMs": 0.405125,
+          "p95Ms": 0.489896,
+          "minMs": 0.368458,
+          "maxMs": 0.49425,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstructionRole": "required",
+        "proofGeneration": {
+          "samplesMs": [
+            0.118375,
+            0.131959,
+            0.137917,
+            0.137375,
+            0.126833,
+            0.117875,
+            0.130209,
+            0.126542,
+            0.126584,
+            0.124083,
+            0.133625
+          ],
+          "medianMs": 0.126833,
+          "p95Ms": 0.137646,
+          "minMs": 0.117875,
+          "maxMs": 0.137917,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "singleItemVerification": {
+          "samplesMs": [
+            0.126292,
+            0.136834,
+            0.127,
+            0.139083,
+            0.563083,
+            0.135958,
+            0.150417,
+            0.120125,
+            0.131333,
+            0.129416,
+            0.117958
+          ],
+          "medianMs": 0.131333,
+          "p95Ms": 0.35675,
+          "minMs": 0.117958,
+          "maxMs": 0.563083,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.2-full",
+      "mode": "full",
+      "variant": "individual-hash",
+      "n": 2,
+      "escrowId": "2",
+      "escrowContract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 164,
+        "verifyCalldataBytes": 324,
+        "merkleProofBytes": 0,
+        "merkleProofNodes": 0,
+        "onChainEvidenceStorageBytes": 96,
+        "storageFootprintMethod": "analytical",
+        "evidenceItemCount": 2
+      },
+      "gas": {
+        "submitTransactionGasUsed": 103976,
+        "submitIntrinsicGas": 22508,
+        "submitExecutionGas": 81468,
+        "submitGasEstimate": 103976,
+        "verifyGasEstimate": 33947,
+        "submitTxHash": "0xe290f7d9013215622d5d227370fb7514e290726e1eae9f6ff072b90e7f67fa5d"
+      },
+      "offchain": {
+        "contentHashing": {
+          "samplesMs": [
+            0.017084,
+            0.016875,
+            0.0235,
+            0.016958,
+            0.016916,
+            0.016791,
+            0.02025,
+            0.016917,
+            0.019667,
+            0.016875,
+            0.017292
+          ],
+          "medianMs": 0.016958,
+          "p95Ms": 0.021875,
+          "minMs": 0.016791,
+          "maxMs": 0.0235,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "leafCommitmentGeneration": {
+          "samplesMs": [
+            0.5405,
+            0.537583,
+            0.531375,
+            0.575959,
+            0.632834,
+            0.63425,
+            0.618458,
+            0.670792,
+            0.59475,
+            0.941042,
+            0.508833
+          ],
+          "medianMs": 0.59475,
+          "p95Ms": 0.805917,
+          "minMs": 0.508833,
+          "maxMs": 0.941042,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            0.78325,
+            0.76175,
+            0.813958,
+            0.823,
+            0.864833,
+            0.869125,
+            0.885459,
+            0.7585,
+            0.808917,
+            0.873125,
+            0.854042
+          ],
+          "medianMs": 0.823,
+          "p95Ms": 0.879292,
+          "minMs": 0.7585,
+          "maxMs": 0.885459,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstructionRole": "optional-shared-baseline",
+        "proofGeneration": null,
+        "singleItemVerification": {
+          "samplesMs": [
+            0.272417,
+            0.273791,
+            0.284708,
+            0.266292,
+            0.263584,
+            0.25675,
+            0.25175,
+            0.251125,
+            0.469208,
+            0.262583,
+            0.252958
+          ],
+          "medianMs": 0.263584,
+          "p95Ms": 0.376958,
+          "minMs": 0.251125,
+          "maxMs": 0.469208,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.2-full",
+      "mode": "full",
+      "variant": "merkle-root",
+      "n": 2,
+      "escrowId": "2",
+      "escrowContract": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 100,
+        "verifyCalldataBytes": 420,
+        "merkleProofBytes": 32,
+        "merkleProofNodes": 1,
+        "onChainEvidenceStorageBytes": 64,
+        "storageFootprintMethod": "analytical",
+        "evidenceItemCount": 2
+      },
+      "gas": {
+        "submitTransactionGasUsed": 80286,
+        "submitIntrinsicGas": 21856,
+        "submitExecutionGas": 58430,
+        "submitGasEstimate": 80286,
+        "verifyGasEstimate": 32754,
+        "submitTxHash": "0x659aeda215bf58bb7f48a0ae52abda3888cb99feb951da738cc93067314bcf49"
+      },
+      "offchain": {
+        "contentHashing": {
+          "samplesMs": [
+            0.01525,
+            0.014416,
+            0.016125,
+            0.015917,
+            0.015917,
+            0.015917,
+            0.015875,
+            0.015834,
+            0.016542,
+            0.015084,
+            0.014542
+          ],
+          "medianMs": 0.015875,
+          "p95Ms": 0.0163335,
+          "minMs": 0.014416,
+          "maxMs": 0.016542,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "leafCommitmentGeneration": {
+          "samplesMs": [
+            0.519583,
+            0.513917,
+            0.519125,
+            0.517625,
+            0.527833,
+            0.54225,
+            0.547209,
+            0.511792,
+            0.522958,
+            0.803041,
+            0.524958
+          ],
+          "medianMs": 0.522958,
+          "p95Ms": 0.675125,
+          "minMs": 0.511792,
+          "maxMs": 0.803041,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            0.798166,
+            0.805834,
+            0.819917,
+            0.833542,
+            0.83775,
+            0.855792,
+            0.815917,
+            0.811459,
+            0.838208,
+            0.852958,
+            0.814375
+          ],
+          "medianMs": 0.819917,
+          "p95Ms": 0.854375,
+          "minMs": 0.798166,
+          "maxMs": 0.855792,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstructionRole": "required",
+        "proofGeneration": {
+          "samplesMs": [
+            0.144875,
+            0.142958,
+            0.1435,
+            0.147208,
+            0.142417,
+            0.142625,
+            0.142625,
+            0.141917,
+            0.142583,
+            0.1425,
+            0.143792
+          ],
+          "medianMs": 0.142625,
+          "p95Ms": 0.1460415,
+          "minMs": 0.141917,
+          "maxMs": 0.147208,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "singleItemVerification": {
+          "samplesMs": [
+            0.160708,
+            0.148083,
+            0.148125,
+            0.148375,
+            0.151958,
+            0.148333,
+            0.14775,
+            0.148708,
+            0.149833,
+            0.361334,
+            0.156542
+          ],
+          "medianMs": 0.148708,
+          "p95Ms": 0.261021,
+          "minMs": 0.14775,
+          "maxMs": 0.361334,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.2-full",
+      "mode": "full",
+      "variant": "individual-hash",
+      "n": 4,
+      "escrowId": "3",
+      "escrowContract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 228,
+        "verifyCalldataBytes": 324,
+        "merkleProofBytes": 0,
+        "merkleProofNodes": 0,
+        "onChainEvidenceStorageBytes": 160,
+        "storageFootprintMethod": "analytical",
+        "evidenceItemCount": 4
+      },
+      "gas": {
+        "submitTransactionGasUsed": 150246,
+        "submitIntrinsicGas": 23532,
+        "submitExecutionGas": 126714,
+        "submitGasEstimate": 150246,
+        "verifyGasEstimate": 33935,
+        "submitTxHash": "0xcafb52c061b3ea5033e27dd65add713e62e82350f010ab464cb6649b63ed46d0"
+      },
+      "offchain": {
+        "contentHashing": {
+          "samplesMs": [
+            0.031417,
+            0.031667,
+            0.0315,
+            0.031334,
+            0.031208,
+            0.031291,
+            0.031208,
+            0.031125,
+            0.031083,
+            0.031584,
+            0.031375
+          ],
+          "medianMs": 0.031334,
+          "p95Ms": 0.0316255,
+          "minMs": 0.031083,
+          "maxMs": 0.031667,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "leafCommitmentGeneration": {
+          "samplesMs": [
+            1.356292,
+            1.114125,
+            1.162208,
+            1.186791,
+            1.193292,
+            1.188375,
+            1.205208,
+            1.393625,
+            1.243917,
+            1.211125,
+            1.18875
+          ],
+          "medianMs": 1.193292,
+          "p95Ms": 1.3749585,
+          "minMs": 1.114125,
+          "maxMs": 1.393625,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            1.77925,
+            1.656875,
+            1.681167,
+            1.691834,
+            1.727584,
+            1.731167,
+            1.702834,
+            1.716167,
+            1.759667,
+            1.785875,
+            1.741209
+          ],
+          "medianMs": 1.727584,
+          "p95Ms": 1.7825625,
+          "minMs": 1.656875,
+          "maxMs": 1.785875,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstructionRole": "optional-shared-baseline",
+        "proofGeneration": null,
+        "singleItemVerification": {
+          "samplesMs": [
+            0.281625,
+            0.280625,
+            0.280542,
+            0.281417,
+            0.281542,
+            0.281334,
+            0.284583,
+            0.280583,
+            0.281875,
+            0.281083,
+            0.279958
+          ],
+          "medianMs": 0.281334,
+          "p95Ms": 0.28322899999999995,
+          "minMs": 0.279958,
+          "maxMs": 0.284583,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.2-full",
+      "mode": "full",
+      "variant": "merkle-root",
+      "n": 4,
+      "escrowId": "3",
+      "escrowContract": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 100,
+        "verifyCalldataBytes": 452,
+        "merkleProofBytes": 64,
+        "merkleProofNodes": 2,
+        "onChainEvidenceStorageBytes": 64,
+        "storageFootprintMethod": "analytical",
+        "evidenceItemCount": 4
+      },
+      "gas": {
+        "submitTransactionGasUsed": 80286,
+        "submitIntrinsicGas": 21856,
+        "submitExecutionGas": 58430,
+        "submitGasEstimate": 80286,
+        "verifyGasEstimate": 33491,
+        "submitTxHash": "0xd13d118a05006d2bd5db30d0959ca829802558e97e9dae00fae77450427570a7"
+      },
+      "offchain": {
+        "contentHashing": {
+          "samplesMs": [
+            0.032083,
+            0.037666,
+            0.035458,
+            0.031792,
+            0.04075,
+            0.03475,
+            0.041,
+            0.032208,
+            0.031958,
+            0.038334,
+            0.034708
+          ],
+          "medianMs": 0.03475,
+          "p95Ms": 0.040875,
+          "minMs": 0.031792,
+          "maxMs": 0.041,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "leafCommitmentGeneration": {
+          "samplesMs": [
+            1.160958,
+            1.165083,
+            1.193333,
+            1.173125,
+            1.228958,
+            1.1745,
+            1.129167,
+            1.179417,
+            1.429208,
+            1.083834,
+            1.144583
+          ],
+          "medianMs": 1.173125,
+          "p95Ms": 1.329083,
+          "minMs": 1.083834,
+          "maxMs": 1.429208,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            1.718917,
+            1.7805,
+            1.732083,
+            1.744333,
+            1.767083,
+            1.801084,
+            1.770292,
+            1.762042,
+            1.752458,
+            1.744917,
+            1.724208
+          ],
+          "medianMs": 1.752458,
+          "p95Ms": 1.790792,
+          "minMs": 1.718917,
+          "maxMs": 1.801084,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstructionRole": "required",
+        "proofGeneration": {
+          "samplesMs": [
+            0.157167,
+            0.164291,
+            0.150542,
+            0.1475,
+            0.147041,
+            0.147375,
+            0.148792,
+            0.148167,
+            0.147,
+            0.149292,
+            0.148292
+          ],
+          "medianMs": 0.148292,
+          "p95Ms": 0.160729,
+          "minMs": 0.147,
+          "maxMs": 0.164291,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "singleItemVerification": {
+          "samplesMs": [
+            0.150167,
+            0.149917,
+            0.150333,
+            0.1505,
+            0.149833,
+            0.154125,
+            0.149667,
+            0.150709,
+            0.155,
+            0.15175,
+            0.149667
+          ],
+          "medianMs": 0.150333,
+          "p95Ms": 0.1545625,
+          "minMs": 0.149667,
+          "maxMs": 0.155,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.2-full",
+      "mode": "full",
+      "variant": "individual-hash",
+      "n": 8,
+      "escrowId": "4",
+      "escrowContract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 356,
+        "verifyCalldataBytes": 324,
+        "merkleProofBytes": 0,
+        "merkleProofNodes": 0,
+        "onChainEvidenceStorageBytes": 288,
+        "storageFootprintMethod": "analytical",
+        "evidenceItemCount": 8
+      },
+      "gas": {
+        "submitTransactionGasUsed": 242774,
+        "submitIntrinsicGas": 25568,
+        "submitExecutionGas": 217206,
+        "submitGasEstimate": 242774,
+        "verifyGasEstimate": 33947,
+        "submitTxHash": "0xde371083782f6b0fa951bd2f67ea169a5f63e135501512cfd093e89c6ed955d1"
+      },
+      "offchain": {
+        "contentHashing": {
+          "samplesMs": [
+            0.054375,
+            0.054333,
+            0.054375,
+            0.054333,
+            0.054208,
+            0.061125,
+            0.069917,
+            0.071458,
+            0.054208,
+            0.056917,
+            0.060167
+          ],
+          "medianMs": 0.054375,
+          "p95Ms": 0.0706875,
+          "minMs": 0.054208,
+          "maxMs": 0.071458,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "leafCommitmentGeneration": {
+          "samplesMs": [
+            2.328625,
+            2.387916,
+            2.270417,
+            2.850875,
+            2.179292,
+            2.229709,
+            2.244875,
+            2.26775,
+            2.277083,
+            2.2805,
+            2.394916
+          ],
+          "medianMs": 2.277083,
+          "p95Ms": 2.6228955,
+          "minMs": 2.179292,
+          "maxMs": 2.850875,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            3.580167,
+            3.479375,
+            3.4835,
+            3.443625,
+            3.469917,
+            3.477583,
+            3.503208,
+            3.527375,
+            3.437375,
+            3.457583,
+            3.448375
+          ],
+          "medianMs": 3.477583,
+          "p95Ms": 3.5537710000000002,
+          "minMs": 3.437375,
+          "maxMs": 3.580167,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstructionRole": "optional-shared-baseline",
+        "proofGeneration": null,
+        "singleItemVerification": {
+          "samplesMs": [
+            0.301,
+            0.292458,
+            0.278542,
+            0.29325,
+            0.280208,
+            0.318375,
+            0.309166,
+            0.265458,
+            0.291292,
+            0.311291,
+            0.260917
+          ],
+          "medianMs": 0.292458,
+          "p95Ms": 0.31483300000000003,
+          "minMs": 0.260917,
+          "maxMs": 0.318375,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.2-full",
+      "mode": "full",
+      "variant": "merkle-root",
+      "n": 8,
+      "escrowId": "4",
+      "escrowContract": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 100,
+        "verifyCalldataBytes": 484,
+        "merkleProofBytes": 96,
+        "merkleProofNodes": 3,
+        "onChainEvidenceStorageBytes": 64,
+        "storageFootprintMethod": "analytical",
+        "evidenceItemCount": 8
+      },
+      "gas": {
+        "submitTransactionGasUsed": 80286,
+        "submitIntrinsicGas": 21856,
+        "submitExecutionGas": 58430,
+        "submitGasEstimate": 80286,
+        "verifyGasEstimate": 34260,
+        "submitTxHash": "0x0e1b60fee56e373de61700b59cc17710f2c186b91f81500a761d1584e6e82d75"
+      },
+      "offchain": {
+        "contentHashing": {
+          "samplesMs": [
+            0.06275,
+            0.062709,
+            0.062458,
+            0.062791,
+            0.072417,
+            0.068959,
+            0.062792,
+            0.062708,
+            0.062708,
+            0.062625,
+            0.062459
+          ],
+          "medianMs": 0.062709,
+          "p95Ms": 0.070688,
+          "minMs": 0.062458,
+          "maxMs": 0.072417,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "leafCommitmentGeneration": {
+          "samplesMs": [
+            2.4195,
+            2.4875,
+            2.787875,
+            2.82525,
+            2.760125,
+            2.840166,
+            3.3705,
+            2.788583,
+            2.854833,
+            3.053042,
+            2.431
+          ],
+          "medianMs": 2.788583,
+          "p95Ms": 3.2117709999999997,
+          "minMs": 2.4195,
+          "maxMs": 3.3705,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            3.415958,
+            3.746542,
+            3.8285,
+            3.814333,
+            3.802125,
+            3.832,
+            3.720209,
+            3.583917,
+            3.523084,
+            3.476917,
+            3.520708
+          ],
+          "medianMs": 3.720209,
+          "p95Ms": 3.83025,
+          "minMs": 3.415958,
+          "maxMs": 3.832,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstructionRole": "required",
+        "proofGeneration": {
+          "samplesMs": [
+            0.150458,
+            0.150292,
+            0.140959,
+            0.14825,
+            0.150333,
+            0.146875,
+            0.149375,
+            0.150542,
+            0.149542,
+            0.146292,
+            0.163083
+          ],
+          "medianMs": 0.149542,
+          "p95Ms": 0.15681250000000002,
+          "minMs": 0.140959,
+          "maxMs": 0.163083,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "singleItemVerification": {
+          "samplesMs": [
+            0.161875,
+            0.155083,
+            0.16525,
+            0.167,
+            0.158958,
+            0.165833,
+            0.160917,
+            0.162541,
+            0.167958,
+            0.174,
+            0.1545
+          ],
+          "medianMs": 0.162541,
+          "p95Ms": 0.170979,
+          "minMs": 0.1545,
+          "maxMs": 0.174,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.2-full",
+      "mode": "full",
+      "variant": "individual-hash",
+      "n": 16,
+      "escrowId": "5",
+      "escrowContract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 612,
+        "verifyCalldataBytes": 324,
+        "merkleProofBytes": 0,
+        "merkleProofNodes": 0,
+        "onChainEvidenceStorageBytes": 544,
+        "storageFootprintMethod": "analytical",
+        "evidenceItemCount": 16
+      },
+      "gas": {
+        "submitTransactionGasUsed": 427831,
+        "submitIntrinsicGas": 29640,
+        "submitExecutionGas": 398191,
+        "submitGasEstimate": 427831,
+        "verifyGasEstimate": 33923,
+        "submitTxHash": "0xc4f887bad1b106519ccd664e061f49def97369fae937ffe6940cfdef05e0f2b2"
+      },
+      "offchain": {
+        "contentHashing": {
+          "samplesMs": [
+            0.134333,
+            0.135583,
+            0.125667,
+            0.124,
+            0.142333,
+            0.1215,
+            0.12125,
+            0.117541,
+            0.121958,
+            0.125125,
+            0.1375
+          ],
+          "medianMs": 0.125125,
+          "p95Ms": 0.1399165,
+          "minMs": 0.117541,
+          "maxMs": 0.142333,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "leafCommitmentGeneration": {
+          "samplesMs": [
+            4.648166,
+            4.631167,
+            4.651583,
+            4.652208,
+            4.858,
+            4.811625,
+            4.722375,
+            4.722166,
+            4.732333,
+            4.648833,
+            4.666834
+          ],
+          "medianMs": 4.666834,
+          "p95Ms": 4.8348125,
+          "minMs": 4.631167,
+          "maxMs": 4.858,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            6.990709,
+            7.035917,
+            7.001166,
+            7.092333,
+            7.111417,
+            7.10975,
+            7.1065,
+            7.196875,
+            7.315583,
+            7.17075,
+            7.11125
+          ],
+          "medianMs": 7.10975,
+          "p95Ms": 7.256229,
+          "minMs": 6.990709,
+          "maxMs": 7.315583,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstructionRole": "optional-shared-baseline",
+        "proofGeneration": null,
+        "singleItemVerification": {
+          "samplesMs": [
+            0.293791,
+            0.297708,
+            0.291583,
+            0.290542,
+            0.289458,
+            0.290042,
+            0.300042,
+            0.291833,
+            0.292875,
+            0.291083,
+            0.28975
+          ],
+          "medianMs": 0.291583,
+          "p95Ms": 0.298875,
+          "minMs": 0.289458,
+          "maxMs": 0.300042,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.2-full",
+      "mode": "full",
+      "variant": "merkle-root",
+      "n": 16,
+      "escrowId": "5",
+      "escrowContract": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 100,
+        "verifyCalldataBytes": 516,
+        "merkleProofBytes": 128,
+        "merkleProofNodes": 4,
+        "onChainEvidenceStorageBytes": 64,
+        "storageFootprintMethod": "analytical",
+        "evidenceItemCount": 16
+      },
+      "gas": {
+        "submitTransactionGasUsed": 80286,
+        "submitIntrinsicGas": 21856,
+        "submitExecutionGas": 58430,
+        "submitGasEstimate": 80286,
+        "verifyGasEstimate": 34983,
+        "submitTxHash": "0xa33f41e403955e0f72a552aab66a6b2a6417a6ba14f091c373d04c8490884b7e"
+      },
+      "offchain": {
+        "contentHashing": {
+          "samplesMs": [
+            0.118333,
+            0.119083,
+            0.119333,
+            0.118333,
+            0.118,
+            0.117791,
+            0.120416,
+            0.118167,
+            0.117542,
+            0.116917,
+            0.118042
+          ],
+          "medianMs": 0.118167,
+          "p95Ms": 0.1198745,
+          "minMs": 0.116917,
+          "maxMs": 0.120416,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "leafCommitmentGeneration": {
+          "samplesMs": [
+            4.80875,
+            4.846167,
+            4.8265,
+            4.847083,
+            4.828875,
+            5.122375,
+            4.906708,
+            4.731875,
+            4.802208,
+            4.806833,
+            4.873875
+          ],
+          "medianMs": 4.828875,
+          "p95Ms": 5.0145415,
+          "minMs": 4.731875,
+          "maxMs": 5.122375,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            7.200542,
+            7.11425,
+            7.158583,
+            7.342041,
+            7.1455,
+            7.163292,
+            7.152334,
+            7.199625,
+            7.267458,
+            7.183292,
+            7.262458
+          ],
+          "medianMs": 7.183292,
+          "p95Ms": 7.3047495,
+          "minMs": 7.11425,
+          "maxMs": 7.342041,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstructionRole": "required",
+        "proofGeneration": {
+          "samplesMs": [
+            0.161042,
+            0.161125,
+            0.165625,
+            0.161958,
+            0.160167,
+            0.16,
+            0.159916,
+            0.15975,
+            0.159542,
+            0.165,
+            0.165208
+          ],
+          "medianMs": 0.161042,
+          "p95Ms": 0.1654165,
+          "minMs": 0.159542,
+          "maxMs": 0.165625,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "singleItemVerification": {
+          "samplesMs": [
+            0.166958,
+            0.167541,
+            0.163375,
+            0.163333,
+            0.164208,
+            0.163916,
+            0.163708,
+            0.163042,
+            0.163584,
+            0.163667,
+            0.167375
+          ],
+          "medianMs": 0.163708,
+          "p95Ms": 0.167458,
+          "minMs": 0.163042,
+          "maxMs": 0.167541,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.2-full",
+      "mode": "full",
+      "variant": "individual-hash",
+      "n": 32,
+      "escrowId": "6",
+      "escrowContract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 1124,
+        "verifyCalldataBytes": 324,
+        "merkleProofBytes": 0,
+        "merkleProofNodes": 0,
+        "onChainEvidenceStorageBytes": 1056,
+        "storageFootprintMethod": "analytical",
+        "evidenceItemCount": 32
+      },
+      "gas": {
+        "submitTransactionGasUsed": 798005,
+        "submitIntrinsicGas": 37844,
+        "submitExecutionGas": 760161,
+        "submitGasEstimate": 798005,
+        "verifyGasEstimate": 33947,
+        "submitTxHash": "0xacc0a00e00a007f7a3b443b5220bf7d7ea32fbf03814183fd0fa68af48cb2a51"
+      },
+      "offchain": {
+        "contentHashing": {
+          "samplesMs": [
+            0.2525,
+            0.237834,
+            0.235959,
+            0.240042,
+            0.246375,
+            0.239875,
+            0.246292,
+            0.252709,
+            0.239792,
+            0.250333,
+            0.281125
+          ],
+          "medianMs": 0.246292,
+          "p95Ms": 0.266917,
+          "minMs": 0.235959,
+          "maxMs": 0.281125,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "leafCommitmentGeneration": {
+          "samplesMs": [
+            9.583709,
+            9.583625,
+            9.598833,
+            9.633167,
+            9.618375,
+            9.717541,
+            9.802583,
+            9.794875,
+            10.082375,
+            10.121625,
+            9.989917
+          ],
+          "medianMs": 9.717541,
+          "p95Ms": 10.102,
+          "minMs": 9.583625,
+          "maxMs": 10.121625,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            14.55075,
+            14.287792,
+            14.373917,
+            14.659542,
+            14.906958,
+            14.887583,
+            14.890083,
+            14.711875,
+            14.762167,
+            14.625292,
+            15.17525
+          ],
+          "medianMs": 14.711875,
+          "p95Ms": 15.041104,
+          "minMs": 14.287792,
+          "maxMs": 15.17525,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstructionRole": "optional-shared-baseline",
+        "proofGeneration": null,
+        "singleItemVerification": {
+          "samplesMs": [
+            0.322916,
+            0.304625,
+            0.316792,
+            0.297167,
+            0.297167,
+            0.299875,
+            0.298209,
+            0.300542,
+            0.301333,
+            0.298916,
+            0.298125
+          ],
+          "medianMs": 0.299875,
+          "p95Ms": 0.31985399999999997,
+          "minMs": 0.297167,
+          "maxMs": 0.322916,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.2-full",
+      "mode": "full",
+      "variant": "merkle-root",
+      "n": 32,
+      "escrowId": "6",
+      "escrowContract": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 100,
+        "verifyCalldataBytes": 548,
+        "merkleProofBytes": 160,
+        "merkleProofNodes": 5,
+        "onChainEvidenceStorageBytes": 64,
+        "storageFootprintMethod": "analytical",
+        "evidenceItemCount": 32
+      },
+      "gas": {
+        "submitTransactionGasUsed": 80286,
+        "submitIntrinsicGas": 21856,
+        "submitExecutionGas": 58430,
+        "submitGasEstimate": 80286,
+        "verifyGasEstimate": 35762,
+        "submitTxHash": "0xb9e40a235c84f891ee13f94824408e1478adea2fc27953444d45c7e6269caf34"
+      },
+      "offchain": {
+        "contentHashing": {
+          "samplesMs": [
+            0.235625,
+            0.232542,
+            0.24,
+            0.233541,
+            0.231916,
+            0.233916,
+            0.232875,
+            0.231167,
+            0.232541,
+            0.231208,
+            0.234542
+          ],
+          "medianMs": 0.232875,
+          "p95Ms": 0.23781249999999998,
+          "minMs": 0.231167,
+          "maxMs": 0.24,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "leafCommitmentGeneration": {
+          "samplesMs": [
+            10.419167,
+            10.240583,
+            10.370791,
+            10.493209,
+            10.510334,
+            10.261917,
+            10.328292,
+            10.460334,
+            10.363584,
+            10.243042,
+            10.257667
+          ],
+          "medianMs": 10.363584,
+          "p95Ms": 10.5017715,
+          "minMs": 10.240583,
+          "maxMs": 10.510334,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            14.696375,
+            14.643542,
+            14.970625,
+            14.7015,
+            14.673208,
+            14.757708,
+            14.783958,
+            15.013084,
+            14.834458,
+            14.785542,
+            14.727083
+          ],
+          "medianMs": 14.757708,
+          "p95Ms": 14.991854499999999,
+          "minMs": 14.643542,
+          "maxMs": 15.013084,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstructionRole": "required",
+        "proofGeneration": {
+          "samplesMs": [
+            0.168667,
+            0.168,
+            0.167583,
+            0.167458,
+            0.167959,
+            0.17075,
+            0.167542,
+            0.170542,
+            0.180292,
+            0.169875,
+            0.167541
+          ],
+          "medianMs": 0.168,
+          "p95Ms": 0.175521,
+          "minMs": 0.167458,
+          "maxMs": 0.180292,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "singleItemVerification": {
+          "samplesMs": [
+            0.177417,
+            0.181667,
+            0.171166,
+            0.171458,
+            0.173209,
+            0.170334,
+            0.172834,
+            0.174292,
+            0.171875,
+            0.173417,
+            0.172625
+          ],
+          "medianMs": 0.172834,
+          "p95Ms": 0.17954199999999998,
+          "minMs": 0.170334,
+          "maxMs": 0.181667,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.2-full",
+      "mode": "full",
+      "variant": "individual-hash",
+      "n": 64,
+      "escrowId": "7",
+      "escrowContract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 2148,
+        "verifyCalldataBytes": 324,
+        "merkleProofBytes": 0,
+        "merkleProofNodes": 0,
+        "onChainEvidenceStorageBytes": 2080,
+        "storageFootprintMethod": "analytical",
+        "evidenceItemCount": 64
+      },
+      "gas": {
+        "submitTransactionGasUsed": 1538224,
+        "submitIntrinsicGas": 54120,
+        "submitExecutionGas": 1484104,
+        "submitGasEstimate": 1538224,
+        "verifyGasEstimate": 33947,
+        "submitTxHash": "0x6f983d89d100ada6972119118dab3ac0d7ec2d565ff989acf79edce74ae10888"
+      },
+      "offchain": {
+        "contentHashing": {
+          "samplesMs": [
+            0.490167,
+            0.480959,
+            0.479541,
+            0.4895,
+            0.48325,
+            0.480292,
+            0.480417,
+            0.480375,
+            0.483208,
+            0.481416,
+            0.493167
+          ],
+          "medianMs": 0.481416,
+          "p95Ms": 0.491667,
+          "minMs": 0.479541,
+          "maxMs": 0.493167,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "leafCommitmentGeneration": {
+          "samplesMs": [
+            19.295042,
+            19.721167,
+            19.286125,
+            19.451583,
+            19.23375,
+            19.382625,
+            19.35675,
+            19.462459,
+            19.318833,
+            19.563709,
+            19.158334
+          ],
+          "medianMs": 19.35675,
+          "p95Ms": 19.642438,
+          "minMs": 19.158334,
+          "maxMs": 19.721167,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            27.666708,
+            27.729167,
+            27.860333,
+            27.829666,
+            28.259875,
+            28.450583,
+            28.520583,
+            28.608209,
+            28.289792,
+            28.072667,
+            28.107875
+          ],
+          "medianMs": 28.107875,
+          "p95Ms": 28.564396,
+          "minMs": 27.666708,
+          "maxMs": 28.608209,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstructionRole": "optional-shared-baseline",
+        "proofGeneration": null,
+        "singleItemVerification": {
+          "samplesMs": [
+            0.28775,
+            0.293333,
+            0.288583,
+            0.288083,
+            0.288375,
+            0.290417,
+            0.294458,
+            0.289125,
+            0.287666,
+            0.287667,
+            0.286667
+          ],
+          "medianMs": 0.288375,
+          "p95Ms": 0.2938955,
+          "minMs": 0.286667,
+          "maxMs": 0.294458,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    },
+    {
+      "experimentId": "phase4-stage-4.2-full",
+      "mode": "full",
+      "variant": "merkle-root",
+      "n": 64,
+      "escrowId": "7",
+      "escrowContract": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+      "deliveryVersion": 1,
+      "sizes": {
+        "submitCalldataBytes": 100,
+        "verifyCalldataBytes": 580,
+        "merkleProofBytes": 192,
+        "merkleProofNodes": 6,
+        "onChainEvidenceStorageBytes": 64,
+        "storageFootprintMethod": "analytical",
+        "evidenceItemCount": 64
+      },
+      "gas": {
+        "submitTransactionGasUsed": 80286,
+        "submitIntrinsicGas": 21856,
+        "submitExecutionGas": 58430,
+        "submitGasEstimate": 80286,
+        "verifyGasEstimate": 36511,
+        "submitTxHash": "0x6da818ddb8fc35fc18ec95ab806e5c684256b4b530c062ee71b258e723df42a4"
+      },
+      "offchain": {
+        "contentHashing": {
+          "samplesMs": [
+            0.478667,
+            0.472334,
+            0.471708,
+            0.470667,
+            0.472417,
+            0.469959,
+            0.473708,
+            0.469375,
+            0.472417,
+            0.484541,
+            0.509375
+          ],
+          "medianMs": 0.472417,
+          "p95Ms": 0.496958,
+          "minMs": 0.469375,
+          "maxMs": 0.509375,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "leafCommitmentGeneration": {
+          "samplesMs": [
+            19.7965,
+            19.525709,
+            19.877458,
+            19.550792,
+            19.594083,
+            19.753041,
+            19.694167,
+            19.50825,
+            20.305417,
+            20.156458,
+            20.000416
+          ],
+          "medianMs": 19.753041,
+          "p95Ms": 20.2309375,
+          "minMs": 19.50825,
+          "maxMs": 20.305417,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstruction": {
+          "samplesMs": [
+            29.327875,
+            29.786833,
+            29.73325,
+            29.492583,
+            29.806125,
+            29.671084,
+            28.840791,
+            28.996667,
+            28.958,
+            28.888375,
+            29.126459
+          ],
+          "medianMs": 29.327875,
+          "p95Ms": 29.796479,
+          "minMs": 28.840791,
+          "maxMs": 29.806125,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "merkleTreeConstructionRole": "required",
+        "proofGeneration": {
+          "samplesMs": [
+            0.172167,
+            0.169875,
+            0.170958,
+            0.171708,
+            0.1755,
+            0.169708,
+            0.169791,
+            0.187625,
+            0.174042,
+            0.172333,
+            0.172166
+          ],
+          "medianMs": 0.172166,
+          "p95Ms": 0.1815625,
+          "minMs": 0.169708,
+          "maxMs": 0.187625,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        },
+        "singleItemVerification": {
+          "samplesMs": [
+            0.1985,
+            0.183375,
+            0.182125,
+            0.184,
+            0.193334,
+            0.191334,
+            0.195792,
+            0.18275,
+            0.1845,
+            0.1905,
+            0.183667
+          ],
+          "medianMs": 0.1845,
+          "p95Ms": 0.197146,
+          "minMs": 0.182125,
+          "maxMs": 0.1985,
+          "warmupRuns": 3,
+          "measuredRuns": 11
+        }
+      },
+      "verifyItemIndex": 0,
+      "verifyStatus": 0
+    }
+  ]
+}

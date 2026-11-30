@@ -1,0 +1,50 @@
+{
+  "experimentId": "phase4-stage-4.2-full",
+  "mode": "full",
+  "configPath": "benchmarks/config/default.json",
+  "supportedSizes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "constraints": {
+    "maxEvidenceItems": 100,
+    "proposedSizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "supportedSizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "excludedSizes": [
+      128,
+      256
+    ],
+    "exclusionReason": "EscrowBase.MAX_EVIDENCE_ITEMS = 100; sizes above this are rejected by both IndividualHashEscrow and MerkleRootEscrow submitDelivery."
+  },
+  "randomSeed": "evidencebound-phase4-v1",
+  "chainId": 31337,
+  "measurementLabels": {
+    "submitTransactionGasUsed": "Mined transaction receipt.gasUsed for submitDelivery (includes intrinsic gas + execution).",
+    "submitGasEstimate": "eth_estimateGas for submitDelivery before mining. Estimate only; do not mix with receipt gas.",
+    "verifyGasEstimate": "eth_estimateGas for verifyEvidence (view). Estimate/call gas only; not a mined transaction.",
+    "offchainTimings": "Stage 4.2 separated ops (content hash, leaf commitment, optional/required tree, proof gen, single-item verify). process.hrtime.bigint after warm-up; median and p95 over measuredRuns."
+  }
+}
