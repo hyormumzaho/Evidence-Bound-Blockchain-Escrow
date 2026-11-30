@@ -2,7 +2,7 @@
 
 **Stage:** 3.2 — Chain Configuration, ABIs & Deployment Address Export  
 **Date:** 2026-11-09  
-**Status:** COMPLETE — stop here; Stage 3.3 not started  
+**Status:** Complete  
 **Plan:** `docs/phase3-implementation-plan.md` § Stage 3.2
 
 ---
@@ -250,7 +250,7 @@ Under `apps/web/src/lib/chain/`:
 
 # STAGE 3.2 COMPLETE
 
-Ready for **Stage 3.3 — Wallet integration (wagmi)** after explicit confirmation.
+Next: Stage 3.3, wallet integration.
 
 Suggested local loop before 3.3:
 

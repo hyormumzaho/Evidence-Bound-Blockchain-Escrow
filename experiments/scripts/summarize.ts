@@ -1,6 +1,5 @@
 /**
  * Turn a measurement JSON document into CSV tables.
- * The JSON file remains the source of the figures. This script does not invent rows.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";

@@ -2,7 +2,7 @@
 
 **Stage:** 3.5 — Create Escrow + Agreement  
 **Date:** 2026-11-13  
-**Status:** COMPLETE — stop here; Stage 3.6 not started  
+**Status:** Complete  
 **Plan:** `docs/phase3-implementation-plan.md` § Stage 3.5
 
 ---
@@ -104,4 +104,4 @@ Create real on-chain escrows via MetaMask using existing Solidity contracts and 
 
 # STAGE 3.5 COMPLETE
 
-Ready for **Stage 3.6 — Approve + fund + ERC-20** after explicit confirmation.
+Next: Stage 3.6, approve, fund, and ERC-20.

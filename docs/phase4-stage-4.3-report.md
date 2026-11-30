@@ -2,7 +2,7 @@
 
 **Stage:** Analysis and Figures  
 **Date:** 2026-11-30  
-**Status:** COMPLETE — stop here; do not start Stage 4.4 / 4.5 without confirmation  
+**Status:** Complete  
 **Data source:** Stage 4.2 full campaign only (`phase4-stage-4.2-full-2026-11-30T16-57-48-714Z`)  
 **Smoke data:** excluded  
 **Solidity / frontend / business logic:** unchanged
@@ -270,4 +270,4 @@ Not done in Stage 4.3 (by design): Stage 4.4 lifecycle/adversarial spot-checks; 
 
 # STAGE 4.3 COMPLETE
 
-Analysis and figures were produced solely from Stage 4.2 full measurements. Smoke data was not mixed. No Solidity/frontend/LLM changes. Stop here.
+Analysis and figures were produced solely from Stage 4.2 full measurements. Smoke data was not mixed. No Solidity, frontend, or model-feature changes.

@@ -1,9 +1,7 @@
 /**
  * Receipt-gas cost runner for the three evidence-commitment strategies.
  * Starts a private Anvil, deploys once, and reverts to that snapshot before every
- * strategy scenario so cold/warm storage does not favor a later strategy.
- * Does not write experiments/results/latest.json. The Measurements page keeps
- * using the existing experiment:small / experiment:full output.
+ * strategy scenario. Writes its own raw CSV and leaves latest.json unchanged.
  */
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";

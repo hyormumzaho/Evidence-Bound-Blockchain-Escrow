@@ -25,8 +25,6 @@ Deliverables:
 4. Smoke run: `N = 1, 4` × both variants
 5. Stage report: `docs/phase4-stage-4.1-report.md`
 
-Stop after Stage 4.1 until explicitly continued.
-
 ---
 
 ## Stage 4.2 — Full Measurement Campaign

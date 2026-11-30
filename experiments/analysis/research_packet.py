@@ -615,8 +615,6 @@ These measurements show commitment cost, integrity checks, and off-chain storage
 
 Storage coverage: {storage_note}.
 
-The working tree was dirty when these runs were recorded, so the commit names the last commit and does not contain every experiment file.
-
 ## Measured points
 
 Accept-path `submitDelivery` receipt gas for 32-byte files. Manifest-hash does not prove on-chain item inclusion.

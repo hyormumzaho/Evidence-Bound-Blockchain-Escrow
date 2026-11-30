@@ -85,4 +85,4 @@ See root `README.md`:
 
 ## 7. Stop
 
-Phase 3 coding for the agreed MVP is finished. Awaiting confirmation before Phase 4 or further work.
+Phase 3 coding for the agreed MVP is finished.

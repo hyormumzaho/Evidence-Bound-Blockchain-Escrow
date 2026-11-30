@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Sum receipt gas from a cost-runner raw CSV into per-lifecycle totals.
 
-Reads only experiments/results/raw. Does not invent rows. Gas totals are sums of
-mined gas_used values already recorded for that lifecycle.
+Reads only experiments/results/raw. Totals are sums of recorded gas_used values.
 """
 
 from __future__ import annotations

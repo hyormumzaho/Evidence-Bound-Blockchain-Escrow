@@ -1,8 +1,6 @@
 /**
  * Off-chain storage measurements for the three commitment strategies.
- * All three use LocalEvidenceStore. Bytes come from stat() after each write.
- * Import verification reads the export package only. It does not open SQLite.
- * This does not measure work quality, authorship, or when a file was created.
+ * All three use the same filesystem store. Import verification reads the export package only.
  */
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";

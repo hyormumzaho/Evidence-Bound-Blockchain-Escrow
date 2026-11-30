@@ -1,9 +1,6 @@
 /**
  * Verification, correctness, and artifact-size measurements.
- * Does not write experiments/results/latest.json and does not modify cost-runner output.
- * On-chain verification is eth_call / debug_traceCall. Those functions are view, so this
- * runner does not invent an on-chain verification transaction. Trace gas is one observation
- * per call, not a repeated sample. Off-chain timings keep every warmup and measured trial.
+ * On-chain checks use eth_call and debug_traceCall. Off-chain timings keep every trial.
  */
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";

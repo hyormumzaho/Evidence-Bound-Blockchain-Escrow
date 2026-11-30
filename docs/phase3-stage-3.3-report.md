@@ -2,7 +2,7 @@
 
 **Stage:** 3.3 — Wallet Integration (wagmi)  
 **Date:** 2026-11-09  
-**Status:** COMPLETE — stop here; Stage 3.4 not started  
+**Status:** Complete  
 **Plan:** `docs/phase3-implementation-plan.md` § Stage 3.3
 
 ---
@@ -71,7 +71,7 @@ Connect MetaMask to the Next.js app via **wagmi 2** + TanStack Query, target Anv
 
 ## 5. MetaMask verification
 
-**Automated browser MetaMask flow:** not available in this environment (no interactive extension / headed wallet).
+**Automated browser MetaMask flow:** not run. The manual checklist is below.
 
 **Manual checklist** (local):
 
@@ -97,7 +97,7 @@ Then in Chrome/Brave with MetaMask:
 ## 6. Remaining issues
 
 1. **wagmi pin:** `2.14.16` instead of latest `2.19.x` — `2.19` + `wagmi/connectors` barrel failed Next build on optional `@x402/*` / Base Account deps. Core `injected` from `wagmi@2.14.16` builds cleanly and is enough for MetaMask + Anvil.
-2. **Interactive MetaMask** not executed in CI/agent — manual steps above.
+2. **Interactive MetaMask** was not part of the automated tests. The manual steps are above.
 3. No other blockers for Stage 3.4.
 
 ---
@@ -106,4 +106,4 @@ Then in Chrome/Brave with MetaMask:
 
 # STAGE 3.3 COMPLETE
 
-Ready for **Stage 3.4 — SQLite + secure uploads** after explicit confirmation.
+Next: Stage 3.4, SQLite and secure uploads.
