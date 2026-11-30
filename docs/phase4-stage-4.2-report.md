@@ -2,7 +2,7 @@
 
 **Stage:** Full Measurement Campaign  
 **Date:** 2026-11-30  
-**Status:** COMPLETE — stop here; await confirmation before Stage 4.3  
+**Status:** Complete  
 **Solidity business logic / `MAX_EVIDENCE_ITEMS`:** unchanged
 
 ---
@@ -199,4 +199,4 @@ Ready for Stage 4.3 (analysis & figures) using the CSV/JSON above:
 
 # STAGE 4.2 COMPLETE
 
-Full measurement campaign finished with real Anvil results for N=1…64 on both variants. Methodology off-chain separation is documented. No Solidity changes. Stop here.
+Full measurement campaign finished with real Anvil results for N=1…64 on both variants. Methodology off-chain separation is documented. No Solidity changes.

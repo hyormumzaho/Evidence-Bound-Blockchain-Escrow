@@ -2,7 +2,7 @@
 
 **Stage:** 3.6 — Approve Agreement + Funding + ERC-20  
 **Date:** 2026-11-13  
-**Status:** COMPLETE — stop here; Stage 3.7 not started  
+**Status:** Complete  
 **Plan:** `docs/phase3-implementation-plan.md` § Stage 3.6
 
 ---
@@ -93,4 +93,4 @@ Not automated. Manual: connect as provider → Approve agreement → switch to p
 
 # STAGE 3.6 COMPLETE
 
-Ready for **Stage 3.7 — Evidence Submission** after explicit confirmation.
+Next: Stage 3.7, evidence submission.

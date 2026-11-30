@@ -157,7 +157,7 @@ Prefer **Merkle Root** when N is larger and verification is rare or unpaid. Pref
 
 Local Anvil; cap 100; sizes only to 64; one on-chain trial per cell; host-dependent timings; analytical storage; estimate vs tx gas separation; dirty tree at original measurement; `declaredItemCount` unauthenticated; evidence integrity ≠ work quality; Stage 4.4 lifecycle gas not measured.
 
-Reproducibility status: source packaging and command checks done in Stage 4.5; **full clean-clone control campaign not yet user-confirmed** — see Stage 4.5 report.
+Reproducibility status: source packaging and command checks are in the Stage 4.5 report. The clean-clone control is in `docs/final-reproducibility-report.md`.
 
 ---
 

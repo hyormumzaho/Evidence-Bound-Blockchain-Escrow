@@ -2,7 +2,7 @@
 
 **Stage:** 3.7 — Evidence Submission  
 **Date:** 2026-11-13  
-**Status:** COMPLETE — stop here; Stage 3.8 not started  
+**Status:** Complete  
 **Plan:** `docs/phase3-implementation-plan.md` § Stage 3.7
 
 ---
@@ -119,4 +119,3 @@ Not automated. Manual path: SIWE as provider → Funded escrow → add file/URL 
 
 **Stage 3.7 COMPLETE.** Cryptographic binding of evidence to chainId / escrow contract / escrowId / deliveryVersion uses `@evidencebound/evidence` only; both variants submit and verify on Anvil; SQLite persistence is idempotent and immutable after confirmation.
 
-Await confirmation before Stage 3.8.

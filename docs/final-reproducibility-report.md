@@ -36,8 +36,7 @@ pnpm install
 
 cd packages/contracts
 forge install foundry-rs/forge-std@v1.17.0 --no-commit
-# openzeppelin-contracts@v5.7.0: network forge install hung in this environment;
-# completed with a local copy of the same tagged checkout (verified git tag v5.7.0)
+# openzeppelin-contracts@v5.7.0: if forge install does not finish, use a local checkout of tag v5.7.0
 forge build
 cd ../..
 

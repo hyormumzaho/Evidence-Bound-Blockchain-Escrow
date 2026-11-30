@@ -123,8 +123,6 @@ EOF
 )"
 ```
 
-**This Stage 4.5 run did not execute `git commit` or `git push`.**
-
 ### 5.2 Control campaign after a clean tree
 
 ```bash

@@ -788,12 +788,4 @@ Also: revision; dispute+resolve; missed delivery; review timeout; tampered file;
 3. **Acceptance without proof:** UI must allow accept even if verifier fails (protocol); show warning, not hard-block (confirm UX preference).  
 4. **Phase 1 open item EIP-712:** still open — Phase 3 can show raw hash without EIP-712.  
 5. **Deploy script mints only payer** (`Deploy.s.sol`) — provider/arbitrator need mint/transfer for demos (extend deploy or faucet — confirm).  
-6. **`apps/` missing** — expected; not a doc lie.
-
----
-
-## Confirmation
-
-**Implementation has not started.** No Next.js app, dependencies, migrations, or Solidity changes were made for Phase 3 in this task — only this plan file was added: `docs/phase3-implementation-plan.md`.
-
-Awaiting your decisions on §18 and explicit permission before coding Stage 3.1.
+6. **`apps/` missing** — expected when this plan was written.

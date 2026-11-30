@@ -2,7 +2,7 @@
 
 **Stage:** 3.4 — SQLite + Secure File Storage (+ minimal SIWE / 3.4b)  
 **Date:** 2026-11-13  
-**Status:** COMPLETE — stop here; Stage 3.5 not started  
+**Status:** Complete  
 **Plan:** `docs/phase3-implementation-plan.md` §§ 3.4 / 3.4b
 
 ---
@@ -117,4 +117,4 @@ No other blockers for Stage 3.5.
 
 # STAGE 3.4 COMPLETE
 
-Ready for **Stage 3.5 — Create escrow + agreement** after explicit confirmation.
+Next: Stage 3.5, create escrow and agreement.

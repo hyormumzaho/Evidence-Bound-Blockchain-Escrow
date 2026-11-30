@@ -2,7 +2,7 @@
 
 **Stage:** 3.8 — Review, Revision, Disputes, Timeouts & Withdraw  
 **Date:** 2026-11-13  
-**Status:** COMPLETE — stop here; Stage 3.9 not started  
+**Status:** Complete  
 **Plan:** `docs/phase3-implementation-plan.md` § Stage 3.8
 
 ---
@@ -110,4 +110,3 @@ Not automated. Manual: connect correct role → perform gated action → confirm
 
 **Stage 3.8 COMPLETE.** Full escrow lifecycle works for both variants via existing contracts; UI follows on-chain rules only.
 
-Await confirmation before Stage 3.9.

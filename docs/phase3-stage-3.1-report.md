@@ -49,6 +49,6 @@ Route (app)  /
 
 ---
 
-## Stop
+## Result
 
-**Stage 3.1 complete.** Awaiting confirmation before Stage **3.2** (chain config, ABIs, deployment address export).
+Stage 3.1 is complete. Stage 3.2 covers chain config, ABIs, and deployment address export.

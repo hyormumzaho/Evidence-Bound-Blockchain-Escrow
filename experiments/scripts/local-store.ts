@@ -1,7 +1,6 @@
 /**
- * One filesystem store for every commitment strategy.
- * Bytes are taken from stat() after the write. This store does not open SQLite.
- * An unreachable mode is a local flag for a later failure test, not a network attack.
+ * Filesystem store shared by every commitment strategy.
+ * Sizes come from stat() after the write. Unreachable mode is a local flag.
  */
 import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, rmSync, statSync, writeSync } from "node:fs";
 import { dirname, resolve, sep } from "node:path";
