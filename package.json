@@ -20,6 +20,8 @@
     "demo": "bash packages/contracts/script/local-demo.sh",
     "bench:smoke": "pnpm build:evidence && pnpm --filter @evidencebound/benchmarks smoke",
     "bench": "pnpm build:evidence && pnpm --filter @evidencebound/benchmarks bench:full",
-    "figures": "python3 benchmarks/analysis/plot_figures.py"
+    "figures": "python3 benchmarks/analysis/plot_figures.py",
+    "experiment:small": "pnpm --filter @evidencebound/evidence exec tsx ../../experiments/scripts/run-suite.ts small",
+    "experiment:full": "pnpm --filter @evidencebound/evidence exec tsx ../../experiments/scripts/run-suite.ts full"
   }
 }
