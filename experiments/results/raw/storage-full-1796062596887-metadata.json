@@ -1,0 +1,34 @@
+{
+  "runId": "storage-full-1796062596887",
+  "generatorVersion": "storage-runner-1",
+  "command": "pnpm experiment:storage:full",
+  "createdAt": "2026-11-30T18:18:15.589Z",
+  "gitCommit": "e351626dc7f43d4b2f54f59814c5246abdfb7e1f",
+  "dirty": true,
+  "seed": "evidencebound-cost-1",
+  "synthetic": true,
+  "node": "v22.23.4",
+  "store": "LocalEvidenceStore filesystem. The same class is used for individual-hash, manifest-hash, and merkle-root. SQLite is not opened.",
+  "bytes": "stored_bytes_artifacts, stored_bytes_manifest, stored_bytes_proofs, and export_package_bytes are stat sizes after fsync. Salts are inside the canonical manifest. stored_bytes_proofs is 0 when the strategy does not write a Merkle proof file.",
+  "timings": "upload_ms writes artifacts, the manifest, and Merkle proofs when that strategy has them. retrieval_ms reads those files back. package_build_ms rebuilds the library export and writes it. import_verify_ms reads only export.json and runs parseExport. Warmup rows are stored. content_hash_ms is one timed library hash per item, excluding byte generation.",
+  "notMeasured": "Work quality, authorship, ownership, and file creation time.",
+  "suite": {
+    "allowVideo": true,
+    "warmupTrials": 3,
+    "measuredTrials": 30,
+    "bundles": [
+      "screenshot-100kb",
+      "screenshot-1mb",
+      "screenshot-3mb",
+      "archive-1mb",
+      "archive-10mb",
+      "archive-50mb",
+      "report-1kb",
+      "report-500kb",
+      "video-5mb",
+      "video-100mb",
+      "snapshot-8kb",
+      "url-only"
+    ]
+  }
+}

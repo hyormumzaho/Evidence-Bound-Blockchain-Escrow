@@ -18,3 +18,6 @@ apps/web/data/
 
 # Live Anvil deploy addresses (placeholder/example stay tracked under apps/web)
 packages/contracts/deployments/31337.json
+
+# Local evidence files written by the storage measurement. Metrics stay in results/raw.
+experiments/.scratch/

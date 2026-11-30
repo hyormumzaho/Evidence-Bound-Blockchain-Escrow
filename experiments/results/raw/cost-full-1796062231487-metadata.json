@@ -1,0 +1,55 @@
+{
+  "runId": "cost-full-1796062231487",
+  "generatorVersion": "cost-runner-1",
+  "command": "pnpm experiment:cost:full",
+  "createdAt": "2026-11-30T18:11:31.347Z",
+  "gitCommit": "e351626dc7f43d4b2f54f59814c5246abdfb7e1f",
+  "dirty": true,
+  "seed": "evidencebound-cost-1",
+  "solidity": "0.8.38",
+  "optimizer": "true",
+  "optimizerRuns": "200",
+  "viaIr": "false",
+  "evm": "cancun",
+  "forge": "forge Version: 1.10.1",
+  "anvil": "anvil Version: 1.10.1",
+  "cast": "cast Version: 1.10.1",
+  "openzeppelin": "5.7.0",
+  "merkleTree": "1.0.8",
+  "node": "v22.23.4",
+  "python": "Python 3.12.3",
+  "os": "linux 6.12.113+ x64",
+  "cpu": "Intel(R) Xeon(R) Processor x4",
+  "ramKiB": "16387328",
+  "chainId": 31337,
+  "blockGasLimit": "30000000",
+  "rpc": "http://127.0.0.1:8549",
+  "artifactBytes": 32,
+  "evidenceType": "evidencebound.file.v1",
+  "suite": {
+    "artifactCounts": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "countedScenarios": [
+      "accept",
+      "revision-accept",
+      "dispute-refund",
+      "dispute-payment",
+      "dispute-split",
+      "review-timeout"
+    ],
+    "onceScenarios": [
+      "cancel-unfunded",
+      "missed-delivery"
+    ]
+  },
+  "coldStart": "Each strategy scenario reverts to the post-deploy snapshot before its first transaction. Deployment gas is in the sibling deployment CSV and is not included in lifecycle totals.",
+  "authoritativeGas": "gas_used is the mined transaction receipt gasUsed. evidence_storage_slots_written counts escrow storage slots that changed from zero to non-zero during submitDelivery, from debug_traceTransaction prestateTracer diffMode. Other functions record 0.",
+  "guaranteesNote": "individual-hash stores each leaf. manifest-hash does not prove on-chain item inclusion. merkle-root proves inclusion and does not authenticate declaredItemCount."
+}

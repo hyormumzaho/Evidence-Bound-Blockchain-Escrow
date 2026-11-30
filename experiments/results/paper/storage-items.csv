@@ -1,0 +1,13 @@
+run_id,git_commit,bundle_id,item_index,evidence_type,file_size_bytes,content_hash_ms,content_hash_samples,synthetic
+storage-full-1796062596887,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,screenshot-100kb,0,evidencebound.screenshot.v1,102400,6.6956,1,true
+storage-full-1796062596887,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,screenshot-1mb,0,evidencebound.screenshot.v1,1048576,56.5857,1,true
+storage-full-1796062596887,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,screenshot-3mb,0,evidencebound.screenshot.v1,3145728,205.6434,1,true
+storage-full-1796062596887,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,archive-1mb,0,evidencebound.source-archive.v1,1048576,56.6215,1,true
+storage-full-1796062596887,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,archive-10mb,0,evidencebound.source-archive.v1,10485760,565.7123,1,true
+storage-full-1796062596887,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,archive-50mb,0,evidencebound.source-archive.v1,52428800,2857.2806,1,true
+storage-full-1796062596887,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,report-1kb,0,evidencebound.test-report.v1,1024,0.0987,1,true
+storage-full-1796062596887,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,report-500kb,0,evidencebound.test-report.v1,512000,27.6036,1,true
+storage-full-1796062596887,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,video-5mb,0,evidencebound.video.v1,5242880,281.7420,1,true
+storage-full-1796062596887,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,video-100mb,0,evidencebound.video.v1,104857600,5719.5938,1,true
+storage-full-1796062596887,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,snapshot-8kb,0,evidencebound.snapshot.v1,8192,0.5165,1,true
+storage-full-1796062596887,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,url-only,0,evidencebound.url-reference.v1,0,0.1311,1,true

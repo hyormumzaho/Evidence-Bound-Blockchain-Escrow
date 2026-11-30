@@ -1,0 +1,31 @@
+{
+  "generatorVersion": "cost-runner-1",
+  "seed": "evidencebound-cost-1",
+  "artifactBytes": 32,
+  "evidenceType": "evidencebound.file.v1",
+  "fileFraction": 1,
+  "referenceFraction": 0,
+  "amountBaseUnits": "1000000",
+  "reviewPeriodSeconds": 259200,
+  "revisionWindowSeconds": 172800,
+  "disputeAssumption": "Each dispute outcome is its own labeled scenario, run once per strategy. This is not a sampled dispute rate.",
+  "coldStart": "Every strategy scenario reverts to the same post-deploy Anvil snapshot before its first transaction. Token storage, escrow storage, and sender nonces therefore start cold and identical. Later transactions inside one lifecycle observe warm storage from earlier transactions in that same lifecycle.",
+  "guarantees": {
+    "individual-hash": "Stores each leaf hash on-chain. A verifier recomputes one leaf and compares that stored slot. It does not produce a compact inclusion proof.",
+    "manifest-hash": "Stores one hash of the canonical manifest. It does not prove on-chain membership of a single item. Item bytes are checked off-chain against the manifest.",
+    "merkle-root": "Stores one OpenZeppelin standard Merkle root plus an unauthenticated declared count. A verifier checks inclusion with a proof. Manifest fields that are not inside the leaves are not committed."
+  },
+  "comparableWhen": "Submission gas, settlement gas, and full-lifecycle gas are comparable when the workflow matches. On-chain inclusion is comparable only for individual-hash and merkle-root. Do not treat manifest-hash as satisfying an on-chain inclusion requirement.",
+  "suites": {
+    "smoke": {
+      "artifactCounts": [1, 5],
+      "countedScenarios": ["accept", "revision-accept"],
+      "onceScenarios": ["cancel-unfunded", "missed-delivery"]
+    },
+    "full": {
+      "artifactCounts": [1, 2, 5, 10, 20, 50, 100],
+      "countedScenarios": ["accept", "revision-accept", "dispute-refund", "dispute-payment", "dispute-split", "review-timeout"],
+      "onceScenarios": ["cancel-unfunded", "missed-delivery"]
+    }
+  }
+}

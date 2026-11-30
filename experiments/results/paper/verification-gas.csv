@@ -1,0 +1,22 @@
+run_id,git_commit,strategy,artifact_count,items_verified,verification_gas,calls,source
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,individual-hash,1,1,33947,1,sum of one debug_traceCall per item; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,merkle-root,1,1,31997,1,sum of one debug_traceCall per item; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,manifest-hash,1,1,26905,1,one debug_traceCall of the manifest hash; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,individual-hash,2,2,67894,2,sum of one debug_traceCall per item; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,merkle-root,2,2,65522,2,sum of one debug_traceCall per item; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,manifest-hash,2,2,26905,1,one debug_traceCall of the manifest hash; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,individual-hash,5,5,169771,5,sum of one debug_traceCall per item; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,merkle-root,5,5,169081,5,sum of one debug_traceCall per item; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,manifest-hash,5,5,26905,1,one debug_traceCall of the manifest hash; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,individual-hash,10,10,339554,10,sum of one debug_traceCall per item; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,merkle-root,10,10,345762,10,sum of one debug_traceCall per item; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,manifest-hash,10,10,26905,1,one debug_traceCall of the manifest hash; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,individual-hash,20,20,679084,20,sum of one debug_traceCall per item; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,merkle-root,20,20,706480,20,sum of one debug_traceCall per item; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,manifest-hash,20,20,26893,1,one debug_traceCall of the manifest hash; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,individual-hash,50,50,1697806,50,sum of one debug_traceCall per item; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,merkle-root,50,50,1815742,50,sum of one debug_traceCall per item; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,manifest-hash,50,50,26905,1,one debug_traceCall of the manifest hash; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,individual-hash,100,100,3395480,100,sum of one debug_traceCall per item; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,merkle-root,100,100,3737914,100,sum of one debug_traceCall per item; not a paid transaction
+research-full-1796062291900,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,manifest-hash,100,100,26905,1,one debug_traceCall of the manifest hash; not a paid transaction
