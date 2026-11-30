@@ -738,7 +738,7 @@ function warpTo(timestamp: number) {
 }
 
 function txTimestamp(hash: string): number {
-  const block = tool("cast", ["receipt", hash, "--rpc-url", RPC, "--field", "blockNumber"]).split(/\s+/)[0] ?? "";
+  const block = tool("cast", ["receipt", hash, "blockNumber", "--rpc-url", RPC]).split(/\s+/)[0] ?? "";
   return Number(tool("cast", ["block", block, "--rpc-url", RPC, "--field", "timestamp"]).split(/\s+/)[0]);
 }
 
