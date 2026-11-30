@@ -22,6 +22,13 @@
     "bench": "pnpm build:evidence && pnpm --filter @evidencebound/benchmarks bench:full",
     "figures": "python3 benchmarks/analysis/plot_figures.py",
     "experiment:small": "pnpm --filter @evidencebound/evidence exec tsx ../../experiments/scripts/run-suite.ts small",
-    "experiment:full": "pnpm --filter @evidencebound/evidence exec tsx ../../experiments/scripts/run-suite.ts full"
+    "experiment:full": "pnpm --filter @evidencebound/evidence exec tsx ../../experiments/scripts/run-suite.ts full",
+    "experiment:cost:smoke": "pnpm --filter @evidencebound/evidence exec tsx ../../experiments/scripts/cost-runner.ts smoke",
+    "experiment:cost:full": "pnpm --filter @evidencebound/evidence exec tsx ../../experiments/scripts/cost-runner.ts full",
+    "experiment:research:smoke": "pnpm --filter @evidencebound/evidence exec tsx ../../experiments/scripts/research-runner.ts smoke",
+    "experiment:research:full": "pnpm --filter @evidencebound/evidence exec tsx ../../experiments/scripts/research-runner.ts full",
+    "experiment:storage:smoke": "pnpm --filter @evidencebound/evidence exec tsx ../../experiments/scripts/storage-runner.ts smoke",
+    "experiment:storage:full": "pnpm --filter @evidencebound/evidence exec tsx ../../experiments/scripts/storage-runner.ts full",
+    "experiment:paper": "python3 experiments/analysis/research_packet.py"
   }
 }

@@ -12,6 +12,8 @@ type RecordRow = {
   calldataBytes: number | null;
   manifestBytes: number | null;
   proofBytes: number | null;
+  expected?: string;
+  actual?: string;
   pass: boolean;
 };
 
@@ -78,6 +80,8 @@ export function MeasurementTable() {
 
   const doc = state.document;
   const mined = doc.records.filter((row) => row.executionKind === "mined");
+  const calls = doc.records.filter((row) => row.executionKind === "call");
+  const offchain = doc.records.filter((row) => row.executionKind === "off-chain");
   return (
     <div className="space-y-4">
       <p className="text-xs text-[var(--muted)]">
@@ -117,6 +121,56 @@ export function MeasurementTable() {
           </tbody>
         </table>
       </div>
+      {calls.length > 0 && (
+        <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+          <h2 className="px-3 py-2 text-sm font-medium">Verification calls</h2>
+          <p className="px-3 pb-2 text-xs text-[var(--muted)]">
+            These gas figures come from eth_call traces. They are not mined-transaction gas.
+          </p>
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-[var(--border)] text-[var(--muted)]">
+              <tr>
+                <th className="px-3 py-2">Scenario</th>
+                <th className="px-3 py-2">Variant</th>
+                <th className="px-3 py-2">Items</th>
+                <th className="px-3 py-2">Function</th>
+                <th className="px-3 py-2">Gas</th>
+                <th className="px-3 py-2">Calldata</th>
+                <th className="px-3 py-2">Proof</th>
+                <th className="px-3 py-2">Expected</th>
+                <th className="px-3 py-2">Actual</th>
+              </tr>
+            </thead>
+            <tbody>
+              {calls.map((row, index) => (
+                <tr key={`call-${row.functionName}-${row.variant}-${row.artifactCount}-${index}`} className="border-b border-[var(--border)]">
+                  <td className="px-3 py-2">{row.scenario}</td>
+                  <td className="px-3 py-2">{row.variant}</td>
+                  <td className="px-3 py-2">{row.artifactCount}</td>
+                  <td className="px-3 py-2">{row.functionName}</td>
+                  <td className="px-3 py-2 font-mono">{row.gasUsed ?? "—"}</td>
+                  <td className="px-3 py-2 font-mono">{row.calldataBytes ?? "—"}</td>
+                  <td className="px-3 py-2 font-mono">{row.proofBytes ?? "—"}</td>
+                  <td className="px-3 py-2">{row.expected ?? "—"}</td>
+                  <td className="px-3 py-2">{row.pass ? (row.actual ?? "pass") : (row.actual ?? "fail")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {offchain.length > 0 && (
+        <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 text-xs">
+          <h2 className="font-medium">Off-chain checks</h2>
+          <ul className="mt-2 space-y-1">
+            {offchain.map((row, index) => (
+              <li key={`off-${row.scenario}-${row.variant}-${row.artifactCount}-${index}`}>
+                {row.variant} · {row.artifactCount} items · {row.scenario}: {row.pass ? "pass" : "fail"} ({row.actual})
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {doc.timings.length > 0 && (
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 text-xs">
           <h2 className="font-medium">Off-chain preparation</h2>
