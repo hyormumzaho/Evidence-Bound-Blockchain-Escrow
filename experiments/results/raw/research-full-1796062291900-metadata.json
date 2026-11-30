@@ -1,0 +1,63 @@
+{
+  "runId": "research-full-1796062291900",
+  "generatorVersion": "research-runner-1",
+  "command": "pnpm experiment:research:full",
+  "createdAt": "2026-11-30T18:16:35.190Z",
+  "gitCommit": "e351626dc7f43d4b2f54f59814c5246abdfb7e1f",
+  "dirty": true,
+  "seed": "evidencebound-cost-1",
+  "solidity": "0.8.38",
+  "optimizer": "true",
+  "optimizerRuns": "200",
+  "viaIr": "false",
+  "evm": "cancun",
+  "forge": "forge Version: 1.10.1",
+  "anvil": "anvil Version: 1.10.1",
+  "cast": "cast Version: 1.10.1",
+  "openzeppelin": "5.7.0",
+  "merkleTree": "1.0.8",
+  "node": "v22.23.4",
+  "python": "Python 3.12.3",
+  "os": "linux 6.12.113+ x64",
+  "cpu": "Intel(R) Xeon(R) Processor x4",
+  "ramKiB": "16387328",
+  "chainId": 31337,
+  "blockGasLimit": "30000000",
+  "rpc": "http://127.0.0.1:8550",
+  "suite": {
+    "artifactCounts": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "sizeCounts": [
+      1,
+      10,
+      100
+    ],
+    "artifactSizes": [
+      32,
+      1024,
+      65536
+    ],
+    "mixes": [
+      "all-file",
+      "all-reference",
+      "half"
+    ],
+    "warmupTrials": 3,
+    "measuredTrials": 30
+  },
+  "kRule": "K is 1, min(3, count) when distinct, and count when count > 1. Items are the first K manifest indexes.",
+  "verificationModes": "offchain and onchain_call. Contracts expose view functions, so there is no on-chain verification transaction. verification_gas is one debug_traceCall observation. verification timing is not RPC latency.",
+  "timing": "content_hash is shared. proof_generation is the strategy commitment after content hashes exist and does not shrink with K. verification rechecks K items: one manifest hash per trial for manifest-hash, one leaf hash per item for individual-hash, and one Merkle proof per item for merkle-root. It does not call parseExport per item, because that revalidates every leaf. Warmup and measured trials are both stored. Figures use phase=trial only.",
+  "sizeGrid": "Submit gas is mined from a cold post-deploy snapshot for each strategy, count, size, and mix. Half uses a file at even indexes and a URL reference at odd indexes, so count 1 is one file. URL commitments hash the canonical URL JSON and do not fetch the URL.",
+  "manifestLimit": "On-chain manifest verification cannot see one modified file or a subset of items. Those rows are not_verifiable. They are not false accepts and not false rejects.",
+  "missingProof": "Skipped when the honest Merkle proof is empty, which is the one-item tree.",
+  "authoritativeState": "Correctness amounts are claimable balances read from the escrow before withdrawal, and token balance deltas of the withdrawal. Lifecycle rows are not file-tamper rows.",
+  "costCrossCheck": "32-byte all-file submit gas is compared with the cost-full raw CSV. A difference that is exactly 12 gas per changed calldata zero byte is calldata pricing of a different hash, not a second measurement method."
+}

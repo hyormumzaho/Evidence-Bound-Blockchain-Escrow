@@ -1,0 +1,4 @@
+metric,left_strategy,right_strategy,measured_counts,counts_left_higher,counts_right_higher,counts_equal,smallest_measured_count_left_higher
+accept_submit_gas,individual-hash,merkle-root,1 2 5 10 20 50 100,1 2 5 10 20 50 100,none,none,1
+accept_submit_gas,individual-hash,manifest-hash,1 2 5 10 20 50 100,1 2 5 10 20 50 100,none,none,1
+accept_submit_gas,merkle-root,manifest-hash,1 2 5 10 20 50 100,1 2 5 10 20 50 100,none,none,1

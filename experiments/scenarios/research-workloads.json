@@ -1,0 +1,36 @@
+{
+  "generatorVersion": "research-runner-1",
+  "seed": "evidencebound-cost-1",
+  "amountBaseUnits": "1000000",
+  "reviewPeriodSeconds": 259200,
+  "revisionWindowSeconds": 172800,
+  "canonical": {
+    "artifactBytes": 32,
+    "evidenceMix": "all-file"
+  },
+  "kRule": "First K manifest indexes, not a random sample. K is 1, min(3, count) when that value is distinct, and count when count is greater than 1.",
+  "verificationModes": ["offchain", "onchain_call"],
+  "guarantees": {
+    "individual-hash": "On-chain check compares one leaf hash with the stored list.",
+    "manifest-hash": "On-chain check compares one manifest hash. It cannot see a single file, a proof, or a subset of K items.",
+    "merkle-root": "On-chain check verifies one leaf and its Merkle proof against the stored root. declaredItemCount is not authenticated."
+  },
+  "suites": {
+    "smoke": {
+      "artifactCounts": [1, 5],
+      "sizeCounts": [1],
+      "artifactSizes": [32, 1024],
+      "mixes": ["all-file", "all-reference", "half"],
+      "warmupTrials": 1,
+      "measuredTrials": 5
+    },
+    "full": {
+      "artifactCounts": [1, 2, 5, 10, 20, 50, 100],
+      "sizeCounts": [1, 10, 100],
+      "artifactSizes": [32, 1024, 65536],
+      "mixes": ["all-file", "all-reference", "half"],
+      "warmupTrials": 3,
+      "measuredTrials": 30
+    }
+  }
+}

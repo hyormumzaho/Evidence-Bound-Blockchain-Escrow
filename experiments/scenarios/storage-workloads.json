@@ -1,0 +1,102 @@
+{
+  "generatorVersion": "storage-runner-1",
+  "seed": "evidencebound-cost-1",
+  "synthetic": true,
+  "doesNotMeasure": "Work quality, authorship, ownership, and file creation time are not measured.",
+  "bounds": {
+    "screenshot": [102400, 3145728],
+    "source_archive": [1048576, 52428800],
+    "test_report": [1024, 512000],
+    "video": [5242880, 104857600],
+    "exported_snapshot": [1024, 3145728],
+    "url_reference": [0, 0]
+  },
+  "boundNote": "exported_snapshot has no range in the study brief. This generator accepts 1 KB through 3 MB for a stored page capture. url_reference stores no content bytes.",
+  "suites": {
+    "smoke": {
+      "allowVideo": false,
+      "warmupTrials": 2,
+      "measuredTrials": 30,
+      "bundles": [
+        {
+          "id": "mixed-small",
+          "items": [
+            { "evidenceType": "screenshot", "fileSizeBytes": 102400 },
+            { "evidenceType": "test_report", "fileSizeBytes": 1024 },
+            { "evidenceType": "exported_snapshot", "fileSizeBytes": 8192 },
+            { "evidenceType": "url_reference", "fileSizeBytes": 0 }
+          ]
+        },
+        {
+          "id": "reports-n1",
+          "items": [{ "evidenceType": "test_report", "fileSizeBytes": 2048 }]
+        },
+        {
+          "id": "reports-n5",
+          "items": [
+            { "evidenceType": "test_report", "fileSizeBytes": 2048 },
+            { "evidenceType": "test_report", "fileSizeBytes": 2048 },
+            { "evidenceType": "test_report", "fileSizeBytes": 2048 },
+            { "evidenceType": "test_report", "fileSizeBytes": 2048 },
+            { "evidenceType": "test_report", "fileSizeBytes": 2048 }
+          ]
+        }
+      ]
+    },
+    "full": {
+      "allowVideo": true,
+      "warmupTrials": 3,
+      "measuredTrials": 30,
+      "bundles": [
+        {
+          "id": "screenshot-100kb",
+          "items": [{ "evidenceType": "screenshot", "fileSizeBytes": 102400 }]
+        },
+        {
+          "id": "screenshot-1mb",
+          "items": [{ "evidenceType": "screenshot", "fileSizeBytes": 1048576 }]
+        },
+        {
+          "id": "screenshot-3mb",
+          "items": [{ "evidenceType": "screenshot", "fileSizeBytes": 3145728 }]
+        },
+        {
+          "id": "archive-1mb",
+          "items": [{ "evidenceType": "source_archive", "fileSizeBytes": 1048576 }]
+        },
+        {
+          "id": "archive-10mb",
+          "items": [{ "evidenceType": "source_archive", "fileSizeBytes": 10485760 }]
+        },
+        {
+          "id": "archive-50mb",
+          "items": [{ "evidenceType": "source_archive", "fileSizeBytes": 52428800 }]
+        },
+        {
+          "id": "report-1kb",
+          "items": [{ "evidenceType": "test_report", "fileSizeBytes": 1024 }]
+        },
+        {
+          "id": "report-500kb",
+          "items": [{ "evidenceType": "test_report", "fileSizeBytes": 512000 }]
+        },
+        {
+          "id": "video-5mb",
+          "items": [{ "evidenceType": "video", "fileSizeBytes": 5242880 }]
+        },
+        {
+          "id": "video-100mb",
+          "items": [{ "evidenceType": "video", "fileSizeBytes": 104857600 }]
+        },
+        {
+          "id": "snapshot-8kb",
+          "items": [{ "evidenceType": "exported_snapshot", "fileSizeBytes": 8192 }]
+        },
+        {
+          "id": "url-only",
+          "items": [{ "evidenceType": "url_reference", "fileSizeBytes": 0 }]
+        }
+      ]
+    }
+  }
+}

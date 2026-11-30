@@ -1,0 +1,6 @@
+run_id,git_commit,transaction_type,contract_name,gas_used,bytecode_bytes
+cost-full-1796062231487,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,CREATE,MockUSDC,604322,2178
+cost-full-1796062231487,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,CREATE,IndividualHashEscrow,2291940,10124
+cost-full-1796062231487,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,CREATE,ManifestHashEscrow,2123206,9344
+cost-full-1796062231487,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,CREATE,MerkleRootEscrow,2271836,10031
+cost-full-1796062231487,e351626dc7f43d4b2f54f59814c5246abdfb7e1f,CALL,MockUSDC,70666,0
